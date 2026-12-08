@@ -1,0 +1,55 @@
+name: Publish CN Daily NDJSON
+
+on:
+  schedule:
+    # 19:30 北京时间：通达信盘后包通常已含当日数据
+    - cron: "30 11 * * 1-5"
+    # 次日 07:00 北京时间兜底，幂等重跑
+    - cron: "0 23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "保留/回补的交易日数"
+        required: false
+        default: "40"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-cn-daily
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build per-day NDJSON
+        run: python scripts/publish_cn_daily.py --days "${{ github.event.inputs.days || '40' }}"
+
+      - name: Upload day files to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view data-cn-daily >/dev/null 2>&1 || \
+            gh release create data-cn-daily --title "CN daily bars (ndjson.gz)" \
+              --notes "Per-day CN OHLCV for the Android app. 不复权 prices; ETF keeps 3 decimals."
+          for f in out/*.ndjson.gz; do
+            gh release upload data-cn-daily "$f" --clobber
+          done
+
+      - name: Commit manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json
+          if git diff --cached --quiet; then
+            echo "manifest unchanged"
+          else
+            git commit -m "chore: cn daily manifest $(date -u +%F)"
+            git push
+          fi
