@@ -43,6 +43,9 @@ jobs:
           done
 
       - name: Publish snapshot branch for jsDelivr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/snapshot && cd /tmp/snapshot
           cp "$GITHUB_WORKSPACE"/out/*.ndjson.gz .
