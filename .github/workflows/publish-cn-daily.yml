@@ -42,6 +42,20 @@ jobs:
             gh release upload data-cn-daily "$f" --clobber
           done
 
+      - name: Publish snapshot branch for jsDelivr
+        run: |
+          mkdir -p /tmp/snapshot && cd /tmp/snapshot
+          cp "$GITHUB_WORKSPACE"/out/*.ndjson.gz .
+          cp "$GITHUB_WORKSPACE"/data/manifest.json .
+          git init -q
+          git checkout -q -b data
+          git add .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "data snapshot $(date -u +%F)"
+          # 单提交孤儿分支: jsDelivr 可直连 CDN, 且 git 历史不会随时间膨胀
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data:data
+
       - name: Commit manifest
         run: |
           git config user.name "github-actions[bot]"
