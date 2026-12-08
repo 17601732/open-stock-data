@@ -68,5 +68,6 @@ jobs:
             echo "manifest unchanged"
           else
             git commit -m "chore: cn daily manifest $(date -u +%F)"
+            git pull --rebase --autostash origin main
             git push
           fi
