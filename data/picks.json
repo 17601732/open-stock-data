@@ -1,0 +1,94 @@
+{
+  "generated": "2026-12-08T08:53:09Z",
+  "trade_date": "2026-12-08",
+  "count": 5,
+  "filters": {
+    "max_age": 15,
+    "seg_window": 60,
+    "sell_window": 20,
+    "ma": 60,
+    "min_gain": 1.01,
+    "max_gain": 1.08,
+    "require_sure": true,
+    "qfq_recheck": true
+  },
+  "stats": {
+    "symbols": 5926,
+    "prefiltered": 915,
+    "stage1_hits": 6,
+    "qfq_misses": 0,
+    "errors": 0
+  },
+  "picks": [
+    {
+      "code": "sh688036",
+      "name": "",
+      "date": "2026-12-07",
+      "age": 1,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 55.2,
+      "close": 57.6,
+      "gain_pct": 4.35,
+      "ma": 56.508
+    },
+    {
+      "code": "sh600763",
+      "name": "通策医疗",
+      "date": "2026-12-07",
+      "age": 1,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 32.58,
+      "close": 34.54,
+      "gain_pct": 6.02,
+      "ma": 33.821
+    },
+    {
+      "code": "sz301606",
+      "name": "绿联科技",
+      "date": "2026-12-07",
+      "age": 1,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 60.2,
+      "close": 64.99,
+      "gain_pct": 7.96,
+      "ma": 54.6
+    },
+    {
+      "code": "sh603885",
+      "name": "吉祥航空",
+      "date": "2026-11-27",
+      "age": 7,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 9.85,
+      "close": 10.26,
+      "gain_pct": 4.16,
+      "ma": 10.048
+    },
+    {
+      "code": "sh600511",
+      "name": "国药股份",
+      "date": "2026-11-24",
+      "age": 10,
+      "level": "bi",
+      "types": "2,3b",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 27.86,
+      "close": 29.31,
+      "gain_pct": 5.2,
+      "ma": 27.62
+    }
+  ]
+}

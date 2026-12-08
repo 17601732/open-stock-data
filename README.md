@@ -85,6 +85,8 @@ uv run python -m scripts.backfill --market us --start-year 2023 --local-only
 | `update-bars-hk` | UTC 09:00 Mon-Fri | Fetch HK daily bars after market close |
 | `update-bars-us` | UTC 22:00 Mon-Fri | Fetch US daily bars after market close |
 | `update-radar` | UTC 11:00 / 14:00 / 23:00 Mon-Fri | A-share top/bottom radar snapshot (see below) |
+| `publish-cn-daily` | UTC 11:30 / 23:00 Mon-Fri | Per-day CN OHLCV NDJSON for the Android app |
+| `screen-cn-chan` | UTC 12:00 Mon-Fri | Whole-market Chan buy-point screen (see below) |
 | `ci` | On push/PR | Lint (ruff) + test (pytest) |
 
 All workflows support `workflow_dispatch` for manual triggering.
@@ -94,6 +96,39 @@ All workflows support `workflow_dispatch` for manual triggering.
 > 10:54; the 16:10 slot started 00:11 the next day). Use cron as backfill, not as a clock:
 > for same-day data, prefer manual `workflow_dispatch` (Actions → *Update Radar Snapshot* →
 > *Run workflow*, ~13 minutes end-to-end).
+
+## High-Conviction Chan Picks
+
+`screen-cn-chan` runs after the daily TDX package is updated (Beijing 20:00) and scans
+**all ~5,900 A-shares** with the same chan.py core the Android app uses (vendored under
+`scripts/vendor/chan`, MIT). It is a two-stage scan:
+
+1. raw/unadjusted TDX bars for every symbol: cheap trend and structure checks;
+2. only for the few survivors, forward-adjusted (qfq) bars from Tencent are re-fetched and
+   the analysis is repeated, so dividends/splits cannot create fake gaps.
+
+A symbol is published when **all** of these hold:
+
+- a segment-level buy point (`1/1p/2/3a/3b`) no older than `--max-age` bars, or a bi-level buy
+  backed by a segment-level buy within `--seg-window` bars (笔+段共振);
+- the structure is **confirmed** (`--require-sure`, on by default) so a published pick cannot
+  repaint the next day; use `--no-require-sure` to see unconfirmed ones;
+- no `2s/3a` sell point within `--sell-window` bars and no sell point after the buy at all;
+- close above the buy price by 1%–8% (low not broken, move not chased) and above MA60.
+
+Output: [`data/picks.json`](data/picks.json) (also attached to the `chan-picks` release):
+
+```
+https://raw.githubusercontent.com/17601732/open-stock-data/main/data/picks.json
+```
+
+Run locally against an existing TDX package:
+
+```bash
+uv run python scripts/screen_cn_chan.py --zip /tmp/hsjday.zip --out data/picks.json
+```
+
+It is a technical screen, not investment advice.
 
 ## A-Share Top/Bottom Radar Snapshot
 
