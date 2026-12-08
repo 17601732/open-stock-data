@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-08T08:56:47Z",
+  "generated": "2026-12-08T09:28:34Z",
   "trade_date": "2026-12-08",
-  "count": 5,
+  "count": 8,
   "filters": {
     "max_age": 15,
     "seg_window": 60,
@@ -10,13 +10,12 @@
     "min_gain": 1.01,
     "max_gain": 1.08,
     "require_sure": true,
-    "qfq_recheck": true
+    "bars": "full"
   },
   "stats": {
     "symbols": 5926,
     "prefiltered": 915,
-    "stage1_hits": 6,
-    "qfq_misses": 0,
+    "hits": 8,
     "errors": 0
   },
   "picks": [
@@ -46,7 +45,21 @@
       "buy_price": 32.58,
       "close": 34.54,
       "gain_pct": 6.02,
-      "ma": 33.821
+      "ma": 34.196
+    },
+    {
+      "code": "sz300015",
+      "name": "爱尔眼科",
+      "date": "2026-12-07",
+      "age": 1,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 8.42,
+      "close": 9.06,
+      "gain_pct": 7.6,
+      "ma": 8.399
     },
     {
       "code": "sz301606",
@@ -63,32 +76,60 @@
       "ma": 54.6
     },
     {
-      "code": "sh603885",
-      "name": "吉祥航空",
-      "date": "2026-11-27",
-      "age": 7,
+      "code": "sh600380",
+      "name": "健康元",
+      "date": "2026-12-01",
+      "age": 5,
       "level": "bi",
       "types": "2",
       "resonance": true,
       "sure": true,
-      "buy_price": 9.85,
-      "close": 10.26,
-      "gain_pct": 4.16,
-      "ma": 10.048
+      "buy_price": 9.52,
+      "close": 10.13,
+      "gain_pct": 6.41,
+      "ma": 9.905
     },
     {
-      "code": "sh600511",
-      "name": "国药股份",
-      "date": "2026-11-24",
-      "age": 10,
+      "code": "sh603706",
+      "name": "东方环宇",
+      "date": "2026-11-27",
+      "age": 7,
       "level": "bi",
       "types": "2,3b",
       "resonance": true,
       "sure": true,
-      "buy_price": 27.86,
-      "close": 29.31,
-      "gain_pct": 5.2,
-      "ma": 27.62
+      "buy_price": 19.04,
+      "close": 20.0,
+      "gain_pct": 5.04,
+      "ma": 19.017
+    },
+    {
+      "code": "sh600089",
+      "name": "特变电工",
+      "date": "2026-11-20",
+      "age": 12,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 17.37,
+      "close": 18.07,
+      "gain_pct": 4.03,
+      "ma": 18.032
+    },
+    {
+      "code": "sh600276",
+      "name": "恒瑞医药",
+      "date": "2026-11-20",
+      "age": 12,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 45.76,
+      "close": 48.8,
+      "gain_pct": 6.64,
+      "ma": 46.87
     }
   ]
 }

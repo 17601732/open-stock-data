@@ -13,7 +13,6 @@ from scripts.screen_cn_chan import (
     iter_symbol_bars,
     latest_trade_date,
     load_names,
-    parse_qfq_payload,
     prefilter,
     select_signal,
 )
@@ -112,25 +111,6 @@ def test_prefilter_checks_trend_date_and_price() -> None:
     assert not prefilter(falling, falling[-1][0], ma_period=60)
 
 
-def test_parse_qfq_payload_converts_tencent_column_order() -> None:
-    payload = {
-        "data": {
-            "sh600000": {
-                "qfqday": [
-                    ["2026-12-07", "10.00", "10.50", "10.60", "9.90", "1234.00"],
-                    ["2026-12-08", "10.50", "10.80", "10.90", "10.40", "2345.00"],
-                ]
-            }
-        }
-    }
-    rows = parse_qfq_payload(payload, "sh600000")
-    assert rows == [
-        ("2026-12-07", 10.0, 10.6, 9.9, 10.5, 1234),
-        ("2026-12-08", 10.5, 10.9, 10.4, 10.8, 2345),
-    ]
-    assert parse_qfq_payload({"data": {"sh600000": {"day": []}}}, "sh600000") == []
-
-
 def _record(date: int, close: int) -> bytes:
     return RECORD.pack(date, close, close, close, close, 0.0, 100, 0)
 
@@ -139,7 +119,10 @@ def test_iter_symbol_bars_and_latest_date(tmp_path: Path) -> None:
     archive_path = tmp_path / "hsjday.zip"
     with zipfile.ZipFile(archive_path, "w") as archive:
         archive.writestr("vipdoc/sh/lday/sh000001.day", _record(20261208, 300000))
-        archive.writestr("vipdoc/sh/lday/sh600000.day", _record(20261208, 1050))
+        archive.writestr(
+            "vipdoc/sh/lday/sh600000.day",
+            _record(20261207, 1000) + _record(20261208, 1050),
+        )
         archive.writestr("vipdoc/sh/lday/sh510300.day", _record(20261208, 4000))
         archive.writestr("vipdoc/sz/lday/sz000001.day", _record(20261207, 950))
 
@@ -147,6 +130,10 @@ def test_iter_symbol_bars_and_latest_date(tmp_path: Path) -> None:
     rows = dict(iter_symbol_bars(archive_path, 10))
     assert set(rows) == {"sh600000", "sz000001"}  # index and ETF are skipped
     assert rows["sh600000"][-1][4] == 10.5
+    assert len(rows["sh600000"]) == 2
+
+    full = dict(iter_symbol_bars(archive_path, 0))
+    assert len(full["sh600000"]) == 2  # limit 0 keeps the whole history
 
 
 def test_load_names(tmp_path: Path) -> None:

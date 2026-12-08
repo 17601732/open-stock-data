@@ -2,18 +2,17 @@
 
 The Android app can only scan a handful of symbols on a phone. This script runs the
 same chan.py core on the server, once per trading day, and publishes a short list of
-stocks whose *segment-level* structure is still bullish:
-
-1. coarse stage on the raw (unadjusted) TDX bars of every A-share, which is cheap
-   enough for ~7000 symbols and mirrors what the app sees locally;
-2. for the few survivors, re-fetch forward-adjusted (qfq) daily bars from Tencent and
-   re-run the analysis, because dividends/splits would otherwise create fake gaps.
+stocks whose structure is still bullish. It deliberately uses the **same unadjusted
+TDX bars and full history as the app**, so a published pick never contradicts the
+buy/sell marks the user sees on the phone (truncating history changes chan.py's
+segment structure, and a qfq recheck would show different marks).
 
 Filters (all configurable on the command line):
 
 - a segment-level buy point (default types ``1,1p,2,3a,3b``) no older than ``--max-age``
   bars, or a bi-level buy point that is backed by a recent segment-level buy
   (``--seg-window``) -- the "笔+段共振" case;
+- confirmed structure only (``--require-sure``), so a published pick cannot repaint;
 - no 2s/3a sell point within ``--sell-window`` bars, and no sell point at all after
   the selected buy point;
 - close above the buy price by at least 1% (the low was not broken) and by at most 8%
@@ -32,12 +31,9 @@ import datetime as dt
 import json
 import logging
 import sys
-import time
 import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
-
-import requests
 
 from scripts.publish_cn_daily import (
     download,
@@ -51,7 +47,6 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 DEFAULT_URL = "https://data.tdx.com.cn/vipdoc/hsjday.zip"
-QFQ_URL = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={symbol},day,,,{count},qfq"
 
 # Raw TDX rows are (date, open, high, low, close, volume); the app uses the same fields.
 Bar = tuple[str, float, float, float, float, int]
@@ -89,57 +84,13 @@ BUY_TYPES = {"1", "1p", "2", "3a", "3b"}
 BAD_SELL_TYPES = {"2s", "3a"}
 
 
-def parse_qfq_payload(payload: dict, symbol: str) -> list[Bar]:
-    """Turn a Tencent ``fqkline`` response into ascending raw-shaped bars.
-
-    Tencent rows are ``[date, open, close, high, low, volume]`` -- note the close/high
-    order differs from TDX, so do not reuse the TDX record struct here.
-    """
-    data = payload.get("data") or {}
-    entry = data.get(symbol) or {}
-    rows = entry.get("qfqday") or entry.get("day") or []
-    out: dict[str, Bar] = {}
-    for row in rows:
-        if not isinstance(row, list) or len(row) < 6:
-            continue
-        date = str(row[0])[:10]
-        if len(date) != 10:
-            continue
-        try:
-            open_ = float(row[1])
-            close = float(row[2])
-            high = float(row[3])
-            low = float(row[4])
-            volume = int(float(row[5]))
-        except (TypeError, ValueError):
-            continue
-        if min(open_, close, high, low) <= 0:
-            continue
-        out[date] = (date, open_, high, low, close, volume)
-    return [out[date] for date in sorted(out)]
-
-
-def fetch_qfq_bars(symbol: str, count: int, timeout: float = 10.0) -> list[Bar]:
-    """Fetch forward-adjusted daily bars from Tencent (no token, small payload)."""
-    url = QFQ_URL.format(symbol=symbol, count=count)
-    response = requests.get(
-        url,
-        timeout=timeout,
-        headers={
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
-            "Referer": "https://gu.qq.com/",
-        },
-    )
-    response.raise_for_status()
-    return parse_qfq_payload(response.json(), symbol)
-
-
 def iter_symbol_bars(zip_path: Path, limit: int, codes: set[str] | None = None) -> Iterator[tuple[str, list[Bar]]]:
     """Yield ``(code, bars_ascending)`` for every A-share in a TDX ``hsjday.zip``.
 
-    Streaming keeps memory flat: the archive holds ~7000 symbols and we never need
-    more than one symbol's bars at a time.
+    ``limit <= 0`` means full history. Streaming keeps memory flat: the archive holds
+    ~7000 symbols and we never need more than one symbol's bars at a time.
     """
+    full = limit <= 0
     with zipfile.ZipFile(zip_path) as archive:
         for info in archive.infolist():
             name = info.filename.replace("\\", "/")
@@ -154,7 +105,7 @@ def iter_symbol_bars(zip_path: Path, limit: int, codes: set[str] | None = None) 
                 continue
             if not is_a_stock(code):
                 continue
-            bars = parse_day_bytes(archive.read(info), code, limit)
+            bars = parse_day_bytes(archive.read(info), code, 10**9 if full else limit)
             if bars:
                 yield code, bars
 
@@ -357,18 +308,29 @@ def run(
     *,
     names: dict[str, str],
     bars_limit: int,
-    qfq: bool,
     codes: set[str] | None = None,
     **filters: Any,
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Two-stage scan. Returns ``(picks, stats)``."""
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Two-pass scan. Returns ``(picks, stats)``.
+
+    Pass 1 only looks at the tail to drop symbols that cannot qualify, then pass 2
+    re-reads the survivors' **full** history: chan.py's segment structure is path
+    dependent, and the app also analyzes full history. Truncating the input can hide
+    a recent segment-level sell point and let a stale buy through.
+    """
     trade_date = latest_trade_date(zip_path)
     names = names or {}
-    stats = {"symbols": 0, "prefiltered": 0, "stage1_hits": 0, "qfq_misses": 0, "errors": 0}
-    stats["trade_date"] = trade_date
-    candidates: list[tuple[str, dict[str, Any]]] = []
+    stats: dict[str, Any] = {
+        "symbols": 0,
+        "prefiltered": 0,
+        "hits": 0,
+        "errors": 0,
+        "trade_date": trade_date,
+    }
 
-    for code, bars in iter_symbol_bars(zip_path, bars_limit, codes):
+    tail = max(250, int(filters.get("ma_period", 60)) + 1)
+    candidates: list[str] = []
+    for code, bars in iter_symbol_bars(zip_path, tail, codes):
         stats["symbols"] += 1
         name = names.get(code, "")
         if "ST" in name.upper() or "退" in name:
@@ -376,39 +338,19 @@ def run(
         if not prefilter(bars, trade_date, ma_period=filters.get("ma_period", 60)):
             continue
         stats["prefiltered"] += 1
+        candidates.append(code)
+
+    picks: list[dict[str, Any]] = []
+    for code, bars in iter_symbol_bars(zip_path, bars_limit, set(candidates)):
         try:
-            pick = screen_symbol(code, bars, name, **filters)
+            pick = screen_symbol(code, bars, names.get(code, ""), **filters)
         except Exception:
             stats["errors"] += 1
             logger.debug("chan failed on %s", code, exc_info=True)
             continue
         if pick is not None:
-            stats["stage1_hits"] += 1
-            candidates.append((code, pick))
-
-    picks: list[dict[str, Any]] = []
-    for code, raw_pick in candidates:
-        if not qfq:
-            picks.append(raw_pick)
-            continue
-        try:
-            adjusted = fetch_qfq_bars(code, bars_limit)
-        except requests.RequestException:
-            stats["qfq_misses"] += 1
-            logger.warning("qfq fetch failed for %s", code)
-            continue
-        if len(adjusted) < 250:
-            stats["qfq_misses"] += 1
-            continue
-        try:
-            pick = screen_symbol(code, adjusted, raw_pick.get("name", ""), **filters)
-        except Exception:
-            stats["errors"] += 1
-            logger.debug("chan failed on qfq bars for %s", code, exc_info=True)
-            continue
-        if pick is not None:
+            stats["hits"] += 1
             picks.append(pick)
-        time.sleep(0.15)
 
     picks.sort(key=lambda p: (0 if p["level"] == "seg" else 1, p["age"], p["gain_pct"]))
     return picks, stats
@@ -427,7 +369,7 @@ def main() -> None:
     parser.add_argument("--zip", type=Path, default=None, help="use an existing hsjday.zip")
     parser.add_argument("--symbols-dir", type=Path, default=Path("symbols"))
     parser.add_argument("--out", type=Path, default=Path("data/picks.json"))
-    parser.add_argument("--bars", type=int, default=400, help="daily bars kept per symbol")
+    parser.add_argument("--bars", type=int, default=0, help="daily bars kept per symbol; 0 = full history")
     parser.add_argument("--codes", default=None, help="comma separated codes for debugging")
     parser.add_argument("--max-age", type=int, default=15, help="max bars since the buy point")
     parser.add_argument("--seg-window", type=int, default=60, help="seg buy must be this recent")
@@ -435,7 +377,6 @@ def main() -> None:
     parser.add_argument("--ma", type=int, default=60, dest="ma_period")
     parser.add_argument("--min-gain", type=float, default=1.01)
     parser.add_argument("--max-gain", type=float, default=1.08)
-    parser.add_argument("--no-qfq", action="store_true", help="skip the adjusted-data recheck")
     parser.add_argument(
         "--require-sure",
         action=argparse.BooleanOptionalAction,
@@ -458,7 +399,6 @@ def main() -> None:
         zip_path,
         names=load_names(args.symbols_dir),
         bars_limit=args.bars,
-        qfq=not args.no_qfq,
         codes=_csv_set(args.codes),
         **filters,
     )
@@ -475,7 +415,7 @@ def main() -> None:
             "min_gain": args.min_gain,
             "max_gain": args.max_gain,
             "require_sure": args.require_sure,
-            "qfq_recheck": not args.no_qfq,
+            "bars": "full" if args.bars <= 0 else args.bars,
         },
         "stats": stats,
         "picks": picks,

@@ -32,9 +32,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install runtime deps
-        run: python -m pip install --quiet requests
-
       - name: Screen whole CN market
         env:
           MAX_AGE: ${{ github.event.inputs.max_age || '15' }}
