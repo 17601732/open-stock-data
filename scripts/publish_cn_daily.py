@@ -137,7 +137,7 @@ def download(url: str, dest: Path) -> Path:
     """Stream the 500MB+ archive to disk without loading it into memory."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     logger.info("downloading %s", url)
-    with urllib.request.urlopen(url, timeout=120) as response, dest.open("wb") as handle:  # noqa: S310
+    with urllib.request.urlopen(url, timeout=120) as response, dest.open("wb") as handle:
         _copy(response, handle)  # type: ignore[arg-type]
     logger.info("downloaded %.1f MB", dest.stat().st_size / 1024 / 1024)
     return dest

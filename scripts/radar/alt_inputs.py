@@ -183,7 +183,7 @@ def etf_share_module(dates: list[str], lookback: int = 30) -> dict:
             px_hist[code] = h.set_index("date")["收盘"].astype(float)
 
     items = []
-    # 先做份额/净申购的逐日矩阵(给 App 画多线图): 份额为亿份, 净申购为当日份额变化×收盘价(亿元)
+    # 先做份额/净申购的逐日矩阵(给 App 画多线图): 份额为亿份, 净申购为当日份额变化x收盘价(亿元)
     piv = cache.pivot_table(index="date", columns="code", values="shares", aggfunc="last")
     share_dates = [str(d) for d in piv.index]
     px_df = pd.DataFrame({c: px_hist.get(c, pd.Series(dtype=float))

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import gzip
 import json
-import struct
 import zipfile
-from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 from scripts.publish_cn_daily import (
     RECORD,
