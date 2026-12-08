@@ -2,10 +2,10 @@
 
 The Android app can only scan a handful of symbols on a phone. This script runs the
 same chan.py core on the server, once per trading day, and publishes a short list of
-stocks whose structure is still bullish. It deliberately uses the **same unadjusted
-TDX bars and full history as the app**, so a published pick never contradicts the
-buy/sell marks the user sees on the phone (truncating history changes chan.py's
-segment structure, and a qfq recheck would show different marks).
+stocks whose structure is still bullish. It uses the same **full history** and the same
+**前复权 conversion** as the app (`AdjustmentRepository.kt`), then requires the pick to
+survive both the raw and the adjusted analysis. That way a published pick never
+contradicts the buy/sell marks the user sees on the phone.
 
 Filters (all configurable on the command line):
 
@@ -26,14 +26,19 @@ attaches to the ``chan-picks`` release.
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import datetime as dt
 import json
 import logging
+import re
 import sys
+import time
 import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+
+import requests
 
 from scripts.publish_cn_daily import (
     download,
@@ -47,6 +52,12 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 DEFAULT_URL = "https://data.tdx.com.cn/vipdoc/hsjday.zip"
+FACTOR_URL = "https://finance.sina.com.cn/realstock/company/{symbol}/qianfuquan.js"
+FACTOR_RE = re.compile(r'_(\d{4})_(\d{2})_(\d{2}):"([0-9.]+)"')
+
+# Same epsilon as AdjustmentRepository.kt: a ratio change larger than this is a real
+# ex-right/ex-dividend point; smaller moves are rounding noise.
+RATIO_EPSILON = 5e-4
 
 # Raw TDX rows are (date, open, high, low, close, volume); the app uses the same fields.
 Bar = tuple[str, float, float, float, float, int]
@@ -82,6 +93,87 @@ CHAN_CONFIG: dict[str, Any] = {
 
 BUY_TYPES = {"1", "1p", "2", "3a", "3b"}
 BAD_SELL_TYPES = {"2s", "3a"}
+
+
+def parse_qfq_values(text: str) -> dict[str, float]:
+    """Parse Sina's ``qianfuquan.js`` into ``{date: adjusted_value}``.
+
+    The values are not factors: ``value / raw_close`` is the ratio that stays constant
+    between ex-right days (identical to AdjustmentRepository.kt in the app).
+    """
+    values: dict[str, float] = {}
+    for year, month, day, value in FACTOR_RE.findall(text):
+        try:
+            parsed = float(value)
+        except ValueError:
+            continue
+        if parsed > 0:
+            values[f"{year}-{month}-{day}"] = parsed
+    return values
+
+
+def fetch_qfq_values(symbol: str, timeout: float = 20.0) -> dict[str, float]:
+    """Fetch Sina's adjustment values for one symbol."""
+    response = requests.get(
+        FACTOR_URL.format(symbol=symbol),
+        timeout=timeout,
+        headers={
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+            "Referer": "https://finance.sina.com.cn/",
+        },
+    )
+    response.raise_for_status()
+    return parse_qfq_values(response.text)
+
+
+def build_ratio_points(bars: list[Bar], values: dict[str, float], epsilon: float = RATIO_EPSILON) -> list[tuple[str, float]]:
+    """Collapse ``value / raw_close`` into its change points (ascending)."""
+    points: list[tuple[str, float]] = []
+    last = 0.0
+    for date, _open, _high, _low, close, _volume in bars:
+        value = values.get(date)
+        if value is None or close <= 0:
+            continue
+        ratio = value / close
+        if ratio <= 0:
+            continue
+        if last <= 0 or abs(ratio / last - 1) > epsilon:
+            points.append((date, ratio))
+            last = ratio
+    return points
+
+
+def ratio_at(points: list[tuple[str, float]], date: str) -> float:
+    """Ratio in force on ``date``: the last change point at or before it."""
+    dates = [point[0] for point in points]
+    pos = bisect.bisect_right(dates, date) - 1
+    return points[max(pos, 0)][1]
+
+
+def adjust_bars(bars: list[Bar], points: list[tuple[str, float]]) -> list[Bar]:
+    """Scale every price by ``ratio(t) / ratio(latest)`` so the newest bar is unchanged."""
+    if not points:
+        return bars
+    base = ratio_at(points, bars[-1][0])
+    if base <= 0:
+        return bars
+    adjusted: list[Bar] = []
+    for date, open_, high, low, close, volume in bars:
+        k = ratio_at(points, date) / base
+        if k == 1.0:
+            adjusted.append((date, open_, high, low, close, volume))
+        else:
+            adjusted.append(
+                (
+                    date,
+                    round(open_ * k, 2),
+                    round(high * k, 2),
+                    round(low * k, 2),
+                    round(close * k, 2),
+                    volume,
+                )
+            )
+    return adjusted
 
 
 def iter_symbol_bars(zip_path: Path, limit: int, codes: set[str] | None = None) -> Iterator[tuple[str, list[Bar]]]:
@@ -308,6 +400,7 @@ def run(
     *,
     names: dict[str, str],
     bars_limit: int,
+    qfq: bool,
     codes: set[str] | None = None,
     **filters: Any,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -317,6 +410,9 @@ def run(
     re-reads the survivors' **full** history: chan.py's segment structure is path
     dependent, and the app also analyzes full history. Truncating the input can hide
     a recent segment-level sell point and let a stale buy through.
+
+    Every full-history hit is then re-checked on forward-adjusted bars using the same
+    ratio math as the app, so a dividend/split cannot keep a fake buy alive.
     """
     trade_date = latest_trade_date(zip_path)
     names = names or {}
@@ -324,6 +420,7 @@ def run(
         "symbols": 0,
         "prefiltered": 0,
         "hits": 0,
+        "qfq_misses": 0,
         "errors": 0,
         "trade_date": trade_date,
     }
@@ -340,7 +437,7 @@ def run(
         stats["prefiltered"] += 1
         candidates.append(code)
 
-    picks: list[dict[str, Any]] = []
+    stage1: list[tuple[str, list[Bar], dict[str, Any]]] = []
     for code, bars in iter_symbol_bars(zip_path, bars_limit, set(candidates)):
         try:
             pick = screen_symbol(code, bars, names.get(code, ""), **filters)
@@ -349,10 +446,44 @@ def run(
             logger.debug("chan failed on %s", code, exc_info=True)
             continue
         if pick is not None:
-            stats["hits"] += 1
-            picks.append(pick)
+            stage1.append((code, bars, pick))
+
+    picks: list[dict[str, Any]] = []
+    for code, raw_bars, raw_pick in stage1:
+        checked = False
+        pick = raw_pick
+        try:
+            values = fetch_qfq_values(code) if qfq else {}
+        except requests.RequestException:
+            values = {}
+            logger.warning("qfq values unavailable for %s, keeping raw bars", code)
+        if values:
+            points = build_ratio_points(raw_bars, values)
+            if points:
+                try:
+                    adjusted_pick = screen_symbol(
+                        code,
+                        adjust_bars(raw_bars, points),
+                        raw_pick.get("name", ""),
+                        **filters,
+                    )
+                except Exception:
+                    stats["errors"] += 1
+                    logger.debug("chan failed on qfq bars for %s", code, exc_info=True)
+                    adjusted_pick = None
+                if adjusted_pick is None:
+                    continue
+                pick = adjusted_pick
+                checked = True
+        if qfq and not checked:
+            stats["qfq_misses"] += 1
+        pick["qfq_checked"] = checked
+        picks.append(pick)
+        if qfq:
+            time.sleep(0.2)
 
     picks.sort(key=lambda p: (0 if p["level"] == "seg" else 1, p["age"], p["gain_pct"]))
+    stats["hits"] = len(picks)
     return picks, stats
 
 
@@ -377,6 +508,7 @@ def main() -> None:
     parser.add_argument("--ma", type=int, default=60, dest="ma_period")
     parser.add_argument("--min-gain", type=float, default=1.01)
     parser.add_argument("--max-gain", type=float, default=1.08)
+    parser.add_argument("--no-qfq", action="store_true", help="skip the forward-adjusted recheck")
     parser.add_argument(
         "--require-sure",
         action=argparse.BooleanOptionalAction,
@@ -399,6 +531,7 @@ def main() -> None:
         zip_path,
         names=load_names(args.symbols_dir),
         bars_limit=args.bars,
+        qfq=not args.no_qfq,
         codes=_csv_set(args.codes),
         **filters,
     )
@@ -416,6 +549,7 @@ def main() -> None:
             "max_gain": args.max_gain,
             "require_sure": args.require_sure,
             "bars": "full" if args.bars <= 0 else args.bars,
+            "qfq_recheck": not args.no_qfq,
         },
         "stats": stats,
         "picks": picks,

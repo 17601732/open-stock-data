@@ -9,10 +9,13 @@ from typing import TYPE_CHECKING, Any
 
 from scripts.publish_cn_daily import RECORD
 from scripts.screen_cn_chan import (
+    adjust_bars,
     analyze_bars,
+    build_ratio_points,
     iter_symbol_bars,
     latest_trade_date,
     load_names,
+    parse_qfq_values,
     prefilter,
     select_signal,
 )
@@ -109,6 +112,26 @@ def test_prefilter_checks_trend_date_and_price() -> None:
 
     falling = [(row[0], row[1], row[2], row[3], 20.0 - i * 0.1, 1) for i, row in enumerate(rows)]
     assert not prefilter(falling, falling[-1][0], ma_period=60)
+
+
+def test_qfq_ratio_math_matches_app() -> None:
+    text = '[{total:3,data:{_2024_01_02:"5.0",_2024_06_03:"5.5",_2026_12_07:"16.0"}}]'
+    values = parse_qfq_values(text)
+    assert values == {"2024-01-02": 5.0, "2024-06-03": 5.5, "2026-12-07": 16.0}
+
+    bars = [
+        ("2024-01-02", 10.0, 10.0, 10.0, 10.0, 1),  # ratio 0.5
+        ("2024-06-03", 10.0, 10.0, 10.0, 10.0, 1),  # ratio 0.55
+        ("2026-12-07", 20.0, 20.0, 20.0, 20.0, 1),  # ratio 0.8 (base)
+    ]
+    points = build_ratio_points(bars, values)
+    assert points == [("2024-01-02", 0.5), ("2024-06-03", 0.55), ("2026-12-07", 0.8)]
+
+    adjusted = adjust_bars(bars, points)
+    assert adjusted[0] == ("2024-01-02", 6.25, 6.25, 6.25, 6.25, 1)  # 10 * 0.5 / 0.8
+    assert adjusted[1] == ("2024-06-03", 6.88, 6.88, 6.88, 6.88, 1)  # 10 * 0.55 / 0.8
+    assert adjusted[2] == bars[2]
+    assert adjust_bars(bars, []) == bars
 
 
 def _record(date: int, close: int) -> bytes:

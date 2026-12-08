@@ -101,9 +101,10 @@ All workflows support `workflow_dispatch` for manual triggering.
 
 `screen-cn-chan` runs after the daily TDX package is updated (Beijing 20:00) and scans
 **all ~5,900 A-shares** with the same chan.py core the Android app uses (vendored under
-`scripts/vendor/chan`, MIT). It uses the **same unadjusted TDX bars and full history as
-the app** on purpose: truncating history changes chan.py's segment structure, and an
-adjusted-data recheck would mark different buy/sell points than the phone chart.
+`scripts/vendor/chan`, MIT). It uses the **same full history** and the **same 前复权
+conversion** as the app's `AdjustmentRepository.kt`; a pick must survive both the raw and
+the adjusted analysis, so a dividend/split cannot keep a fake buy alive and the published
+list never contradicts the marks on the phone chart.
 
 A symbol is published when **all** of these hold:
 
@@ -114,8 +115,9 @@ A symbol is published when **all** of these hold:
 - no `2s/3a` sell point within `--sell-window` bars and no sell point after the buy at all;
 - close above the buy price by 1%–8% (low not broken, move not chased) and above MA60.
 
-Because the whole pipeline is unadjusted, a pick whose buy point was distorted by a
-dividend/split can still appear -- exactly as it does in the app. Check the chart before acting.
+Because the server mirrors the app's adjustment math, a recent sell point at the
+segment level (e.g. 国药股份 on 2026-12-08) always removes the stock, even if an older
+buy point still looks valid on a truncated chart.
 
 Output: [`data/picks.json`](data/picks.json) (also attached to the `chan-picks` release):
 

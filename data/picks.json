@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-08T09:31:18Z",
+  "generated": "2026-12-08T09:45:54Z",
   "trade_date": "2026-12-08",
-  "count": 8,
+  "count": 7,
   "filters": {
     "max_age": 15,
     "seg_window": 60,
@@ -10,12 +10,14 @@
     "min_gain": 1.01,
     "max_gain": 1.08,
     "require_sure": true,
-    "bars": "full"
+    "bars": "full",
+    "qfq_recheck": true
   },
   "stats": {
     "symbols": 5926,
     "prefiltered": 915,
-    "hits": 8,
+    "hits": 7,
+    "qfq_misses": 0,
     "errors": 0
   },
   "picks": [
@@ -31,7 +33,8 @@
       "buy_price": 55.2,
       "close": 57.6,
       "gain_pct": 4.35,
-      "ma": 56.508
+      "ma": 56.508,
+      "qfq_checked": true
     },
     {
       "code": "sh600763",
@@ -45,7 +48,8 @@
       "buy_price": 32.58,
       "close": 34.54,
       "gain_pct": 6.02,
-      "ma": 34.196
+      "ma": 33.818,
+      "qfq_checked": true
     },
     {
       "code": "sz300015",
@@ -59,7 +63,8 @@
       "buy_price": 8.42,
       "close": 9.06,
       "gain_pct": 7.6,
-      "ma": 8.399
+      "ma": 8.399,
+      "qfq_checked": true
     },
     {
       "code": "sz301606",
@@ -73,21 +78,8 @@
       "buy_price": 60.2,
       "close": 64.99,
       "gain_pct": 7.96,
-      "ma": 54.6
-    },
-    {
-      "code": "sh600380",
-      "name": "健康元",
-      "date": "2026-12-01",
-      "age": 5,
-      "level": "bi",
-      "types": "2",
-      "resonance": true,
-      "sure": true,
-      "buy_price": 9.52,
-      "close": 10.13,
-      "gain_pct": 6.41,
-      "ma": 9.905
+      "ma": 54.6,
+      "qfq_checked": true
     },
     {
       "code": "sh603706",
@@ -101,7 +93,8 @@
       "buy_price": 19.04,
       "close": 20.0,
       "gain_pct": 5.04,
-      "ma": 19.017
+      "ma": 19.017,
+      "qfq_checked": true
     },
     {
       "code": "sh600089",
@@ -115,7 +108,8 @@
       "buy_price": 17.37,
       "close": 18.07,
       "gain_pct": 4.03,
-      "ma": 18.032
+      "ma": 18.032,
+      "qfq_checked": true
     },
     {
       "code": "sh600276",
@@ -129,7 +123,8 @@
       "buy_price": 45.76,
       "close": 48.8,
       "gain_pct": 6.64,
-      "ma": 46.87
+      "ma": 46.87,
+      "qfq_checked": true
     }
   ]
 }
