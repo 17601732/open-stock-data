@@ -106,10 +106,14 @@ def collect(zip_path: Path, limit: int) -> dict[str, list[tuple[str, float, floa
     return by_day
 
 
-def write_days(by_day: dict[str, list[tuple[str, float, float, float, float, int]]], out_dir: Path) -> list[str]:
+def write_days(
+    by_day: dict[str, list[tuple[str, float, float, float, float, int]]],
+    out_dir: Path,
+    only: set[str] | None = None,
+) -> list[str]:
     """Write one gzip NDJSON file per day and return the sorted trading days."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    days = sorted(by_day)
+    days = sorted(day for day in by_day if only is None or day in only)
     for day in days:
         rows = sorted(by_day[day])
         with gzip.open(out_dir / f"{day}.ndjson.gz", "wt", encoding="utf-8", newline="\n") as handle:
@@ -119,13 +123,40 @@ def write_days(by_day: dict[str, list[tuple[str, float, float, float, float, int
     return days
 
 
-def write_manifest(by_day: dict[str, list[tuple[str, float, float, float, float, int]]], path: Path) -> dict:
-    """Write the small manifest the app reads first."""
-    days = sorted(by_day)
+def load_manifest(path: Path) -> dict:
+    """Read the previously published manifest, tolerating a missing/corrupt file."""
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        logger.warning("ignoring unreadable manifest %s", path)
+        return {}
+
+
+def write_manifest(
+    by_day: dict[str, list[tuple[str, float, float, float, float, int]]],
+    path: Path,
+    previous: dict,
+    history_days: int,
+) -> dict:
+    """Merge today's snapshot into the cumulative manifest the app reads first.
+
+    The manifest is cumulative: every trading day ever published stays listed (up to
+    ``history_days``), so a phone that was off for months can still fetch the backlog
+    instead of ending up with a hole in its K-line series.
+    """
+    merged = sorted(set(previous.get("days", [])) | set(by_day))
+    merged = merged[-history_days:]
+    merged_set = set(merged)
+    counts = {
+        day: count for day, count in (previous.get("counts") or {}).items() if day in merged_set
+    }
+    counts.update({day: len(rows) for day, rows in by_day.items() if day in merged_set})
     manifest = {
-        "latest": days[-1] if days else None,
-        "days": days,
-        "counts": {day: len(by_day[day]) for day in days},
+        "latest": merged[-1] if merged else None,
+        "days": merged,
+        "counts": counts,
         "generated": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +184,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default=DEFAULT_URL)
     parser.add_argument("--zip", type=Path, default=None, help="use an existing hsjday.zip")
-    parser.add_argument("--days", type=int, default=40, help="trading days to keep per symbol")
+    parser.add_argument("--days", type=int, default=40, help="trading days to keep per symbol / per run window")
+    parser.add_argument("--history-days", type=int, default=750, help="days retained in the cumulative manifest")
     parser.add_argument("--out", type=Path, default=Path("out"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifest.json"))
     args = parser.parse_args()
@@ -164,15 +196,34 @@ def main() -> None:
         raise SystemExit("no bars parsed from the TDX package")
 
     # Keep only the newest N trading days globally: delisted symbols still carry their
-    # own last 40 records, which would otherwise add thousands of stale dates.
+    # own last N records, which would otherwise add thousands of stale dates.
     all_days = sorted(by_day)
     if len(all_days) > args.days:
         keep = set(all_days[-args.days :])
         by_day = {day: rows for day, rows in by_day.items() if day in keep}
 
-    days = write_days(by_day, args.out)
-    manifest = write_manifest(by_day, args.manifest)
-    print(json.dumps({"latest": manifest["latest"], "days": len(days), "rows": sum(manifest["counts"].values())}))
+    # Only emit days that are not published yet: the release keeps every file, so
+    # re-uploading the same 40 files every night would be pure waste.
+    previous = load_manifest(args.manifest)
+    known = set(previous.get("days", []))
+    missing = {day for day in by_day if day not in known}
+    if by_day:
+        # 收盘数据可能被交易所修正, 最新一天始终重写。
+        missing.add(max(by_day))
+    days = write_days(by_day, args.out, missing)
+    (args.out / "written.txt").write_text("".join(f"{day}\n" for day in days), encoding="utf-8")
+
+    manifest = write_manifest(by_day, args.manifest, previous, args.history_days)
+    print(
+        json.dumps(
+            {
+                "latest": manifest["latest"],
+                "new_days": len(days),
+                "history": len(manifest["days"]),
+                "rows": sum(manifest["counts"].values()),
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

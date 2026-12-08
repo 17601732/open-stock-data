@@ -76,6 +76,32 @@ def test_collect_and_write(tmp_path: Path) -> None:
     with gzip.open(tmp_path / "out" / "2026-12-05.ndjson.gz", "rt", encoding="utf-8") as handle:
         assert "sh600000,8.000,8.100,7.900,8.050,100" in handle.read()
 
-    manifest = write_manifest(by_day, tmp_path / "data" / "manifest.json")
+    manifest = write_manifest(by_day, tmp_path / "data" / "manifest.json", {}, 750)
     assert manifest["latest"] == "2026-12-05"
     assert json.loads((tmp_path / "data" / "manifest.json").read_text(encoding="utf-8"))["counts"] == {"2026-12-05": 2}
+
+
+def test_manifest_is_cumulative(tmp_path: Path) -> None:
+    """A phone that was off for weeks must still see every published day."""
+    previous = {
+        "days": ["2026-12-03", "2026-12-04"],
+        "counts": {"2026-12-03": 100, "2026-12-04": 101},
+    }
+    by_day = {"2026-12-07": [("sh600000", 1.0, 2.0, 0.5, 1.5, 10)]}
+
+    manifest = write_manifest(by_day, tmp_path / "manifest.json", previous, 750)
+
+    assert manifest["days"] == ["2026-12-03", "2026-12-04", "2026-12-07"]
+    assert manifest["counts"]["2026-12-03"] == 100
+    assert manifest["counts"]["2026-12-07"] == 1
+
+
+def test_write_days_only_emits_missing_days(tmp_path: Path) -> None:
+    by_day = {
+        "2026-12-04": [("sh600000", 1.0, 2.0, 0.5, 1.5, 10)],
+        "2026-12-07": [("sh600000", 1.0, 2.0, 0.5, 1.5, 10)],
+    }
+
+    assert write_days(by_day, tmp_path, {"2026-12-07"}) == ["2026-12-07"]
+    assert (tmp_path / "2026-12-07.ndjson.gz").exists()
+    assert not (tmp_path / "2026-12-04.ndjson.gz").exists()
