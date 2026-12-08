@@ -125,7 +125,7 @@ https://raw.githubusercontent.com/17601732/open-stock-data/main/data/picks.json
 Run locally against an existing TDX package:
 
 ```bash
-uv run python scripts/screen_cn_chan.py --zip /tmp/hsjday.zip --out data/picks.json
+uv run python -m scripts.screen_cn_chan --zip /tmp/hsjday.zip --out data/picks.json
 ```
 
 It is a technical screen, not investment advice.

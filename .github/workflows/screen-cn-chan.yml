@@ -44,7 +44,7 @@ jobs:
           if [ "$REQUIRE_SURE" = "false" ]; then
             FLAG="--no-require-sure"
           fi
-          python scripts/screen_cn_chan.py --max-age "$MAX_AGE" "$FLAG" --out data/picks.json
+          python -m scripts.screen_cn_chan --max-age "$MAX_AGE" "$FLAG" --out data/picks.json
 
       - name: Upload picks to release
         env:
