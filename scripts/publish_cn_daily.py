@@ -139,6 +139,8 @@ def write_manifest(
     path: Path,
     previous: dict,
     history_days: int,
+    *,
+    source: str | None = None,
 ) -> dict:
     """Merge today's snapshot into the cumulative manifest the app reads first.
 
@@ -158,10 +160,27 @@ def write_manifest(
         "days": merged,
         "counts": counts,
         "generated": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": source or previous.get("source", ""),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
+
+
+def source_unchanged(previous: dict, fingerprint: str) -> bool:
+    """Whether a HEAD fingerprint proves the remote ZIP has not changed."""
+    return bool(fingerprint) and previous.get("source") == fingerprint
+
+
+def remote_source(url: str) -> str:
+    """Read the ZIP version without downloading its 500MB+ body."""
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "open-stock-data/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.headers.get("Last-Modified") or response.headers.get("ETag") or ""
+    except OSError as exc:
+        logger.warning("source HEAD failed, will download normally: %s", exc)
+        return ""
 
 
 def download(url: str, dest: Path) -> Path:
@@ -188,9 +207,19 @@ def main() -> None:
     parser.add_argument("--history-days", type=int, default=750, help="days retained in the cumulative manifest")
     parser.add_argument("--out", type=Path, default=Path("out"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifest.json"))
+    parser.add_argument("--force", action="store_true", help="rebuild even when the source ZIP is unchanged")
     args = parser.parse_args()
 
-    zip_path = args.zip if args.zip and args.zip.exists() else download(args.url, Path("/tmp/hsjday.zip"))
+    previous = load_manifest(args.manifest)
+    use_local_zip = args.zip is not None and args.zip.exists()
+    source = "" if use_local_zip else remote_source(args.url)
+    if not args.force and not use_local_zip and source_unchanged(previous, source):
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "written.txt").write_text("", encoding="utf-8")
+        print(json.dumps({"unchanged": True, "latest": previous.get("latest"), "source": source}))
+        return
+
+    zip_path = args.zip if use_local_zip else download(args.url, Path("/tmp/hsjday.zip"))
     by_day = collect(zip_path, args.days)
     if not by_day:
         raise SystemExit("no bars parsed from the TDX package")
@@ -204,7 +233,6 @@ def main() -> None:
 
     # Only emit days that are not published yet: the release keeps every file, so
     # re-uploading the same 40 files every night would be pure waste.
-    previous = load_manifest(args.manifest)
     known = set(previous.get("days", []))
     missing = {day for day in by_day if day not in known}
     if by_day:
@@ -213,7 +241,7 @@ def main() -> None:
     days = write_days(by_day, args.out, missing)
     (args.out / "written.txt").write_text("".join(f"{day}\n" for day in days), encoding="utf-8")
 
-    manifest = write_manifest(by_day, args.manifest, previous, args.history_days)
+    manifest = write_manifest(by_day, args.manifest, previous, args.history_days, source=source)
     print(
         json.dumps(
             {

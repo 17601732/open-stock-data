@@ -2,16 +2,20 @@ name: Publish CN Daily NDJSON
 
 on:
   schedule:
-    # 19:30 北京时间：通达信盘后包通常已含当日数据
-    - cron: "30 11 * * 1-5"
-    # 次日 07:00 北京时间兜底，幂等重跑
-    - cron: "0 23 * * 1-5"
+    # 北京时间 08:17 ~ 23:17 每小时检查。GitHub 定时任务可能延迟数小时，
+    # 多次检查可确保通达信盘后包更新后自动补发；源包未变化时不会下载 556MB ZIP。
+    - cron: "17 0-15 * * 1-5"
   workflow_dispatch:
     inputs:
       days:
         description: "保留/回补的交易日数"
         required: false
         default: "40"
+      force:
+        description: "源包未变化也重新生成"
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   publish:
@@ -29,7 +33,11 @@ jobs:
           python-version: "3.12"
 
       - name: Build per-day NDJSON
-        run: python scripts/publish_cn_daily.py --days "${{ github.event.inputs.days || '40' }}" --history-days 750
+        run: |
+          python scripts/publish_cn_daily.py \
+            --days "${{ github.event.inputs.days || '40' }}" \
+            --history-days 750 \
+            ${{ inputs.force && '--force' || '' }}
 
       - name: Upload day files to release
         env:

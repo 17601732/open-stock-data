@@ -17,6 +17,7 @@ from scripts.publish_cn_daily import (
     is_etf,
     parse_day_bytes,
     price_divisor,
+    source_unchanged,
     write_days,
     write_manifest,
 )
@@ -105,3 +106,20 @@ def test_write_days_only_emits_missing_days(tmp_path: Path) -> None:
     assert write_days(by_day, tmp_path, {"2026-12-07"}) == ["2026-12-07"]
     assert (tmp_path / "2026-12-07.ndjson.gz").exists()
     assert not (tmp_path / "2026-12-04.ndjson.gz").exists()
+
+
+def test_source_unchanged_only_skips_matching_nonempty_fingerprint() -> None:
+    previous = {"source": "Wed, 09 Dec 2026 07:58:53 GMT"}
+    assert source_unchanged(previous, "Wed, 09 Dec 2026 07:58:53 GMT")
+    assert not source_unchanged(previous, "Wed, 09 Dec 2026 08:30:00 GMT")
+    assert not source_unchanged(previous, "")
+    assert not source_unchanged({}, "anything")
+
+
+def test_manifest_preserves_source_fingerprint(tmp_path: Path) -> None:
+    by_day = {"2026-12-09": [("sh600000", 1.0, 2.0, 0.5, 1.5, 10)]}
+    manifest = write_manifest(by_day, tmp_path / "manifest.json", {}, 750, source="version-1")
+    assert manifest["source"] == "version-1"
+
+    preserved = write_manifest(by_day, tmp_path / "manifest.json", manifest, 750)
+    assert preserved["source"] == "version-1"
