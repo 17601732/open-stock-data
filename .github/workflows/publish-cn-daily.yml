@@ -35,7 +35,7 @@ jobs:
       - name: Build per-day NDJSON
         run: |
           python scripts/publish_cn_daily.py \
-            --days "${{ github.event.inputs.days || '40' }}" \
+            --days "${{ github.event.inputs.days || '750' }}" \
             --history-days 750 \
             ${{ inputs.force && '--force' || '' }}
 
@@ -73,8 +73,8 @@ jobs:
           cd "$SNAP"
           cp "$GITHUB_WORKSPACE"/out/*.ndjson.gz . 2>/dev/null || true
           cp "$GITHUB_WORKSPACE"/data/manifest.json .
-          # 只保留最近 180 个交易日给 CDN 加速；更早的日文件仍可从 Release 取。
-          ls *.ndjson.gz 2>/dev/null | sort | head -n -180 | xargs -r rm -f
+          # 只保留最近 750 个交易日给 CDN 加速；更早的日文件仍可从 Release 取。
+          ls *.ndjson.gz 2>/dev/null | sort | head -n -750 | xargs -r rm -f
           git add -A
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
