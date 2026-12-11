@@ -10,7 +10,7 @@ on:
       days:
         description: "保留/回补的交易日数"
         required: false
-        default: "40"
+        default: "750"
       force:
         description: "源包未变化也重新生成"
         type: boolean
