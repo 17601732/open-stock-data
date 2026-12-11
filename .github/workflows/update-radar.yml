@@ -125,12 +125,26 @@ jobs:
               print('pattern unavailable:', pat.get('reason'))
           PY
 
+      - name: Publish observe.json for mobile app
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          # 生成 APP 用的顶底观察点+沪深300K线精简数据(~0.5MB); 失败不阻塞主快照
+          uv run python scripts/publish_observe.py
+          test -s data/radar/observe.json
+          python - <<'PY'
+          import json
+          d = json.load(open('data/radar/observe.json'))
+          assert len(d['kline']) > 1000 and len(d['signals']) > 100
+          print(f"observe.json ok: latest={d['meta']['latest']} kline={len(d['kline'])} signals={len(d['signals'])}")
+          PY
+
       - name: Commit snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # 只提交精简产物(逐日家数 0.26MB / 北交所单列 0.11MB / 板块成分 60KB); 原始 zip 与个股明细仅留在缓存
-          git add data/radar/snapshot.json trin_2020_now.csv data/radar/tdx_breadth.parquet data/radar/tdx_bse_breadth.parquet data/radar/board_members.parquet
+          git add data/radar/snapshot.json data/radar/observe.json trin_2020_now.csv data/radar/tdx_breadth.parquet data/radar/tdx_bse_breadth.parquet data/radar/board_members.parquet
           if git diff --cached --quiet; then
             echo "快照无变化, 跳过提交"
           else
