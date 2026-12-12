@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T05:27:55Z",
-  "trade_date": "2026-12-10",
+  "generated": "2026-12-12T05:17:46Z",
+  "trade_date": "2026-12-11",
   "count": 3,
   "filters": {
     "max_age": 15,
@@ -14,8 +14,8 @@
     "qfq_recheck": true
   },
   "stats": {
-    "symbols": 5926,
-    "prefiltered": 1026,
+    "symbols": 5927,
+    "prefiltered": 1076,
     "hits": 3,
     "qfq_misses": 0,
     "errors": 0
@@ -25,45 +25,45 @@
       "code": "sh688036",
       "name": "",
       "date": "2026-12-07",
-      "age": 3,
+      "age": 4,
       "level": "bi",
       "types": "2",
       "resonance": true,
       "sure": true,
       "buy_price": 55.2,
-      "close": 56.77,
-      "gain_pct": 2.84,
-      "ma": 56.638,
+      "close": 58.95,
+      "gain_pct": 6.79,
+      "ma": 56.748,
       "qfq_checked": true
     },
     {
       "code": "sh600089",
       "name": "特变电工",
       "date": "2026-11-20",
-      "age": 14,
+      "age": 15,
       "level": "bi",
       "types": "2",
       "resonance": true,
       "sure": true,
       "buy_price": 17.37,
-      "close": 18.2,
-      "gain_pct": 4.78,
-      "ma": 17.997,
+      "close": 18.16,
+      "gain_pct": 4.55,
+      "ma": 17.983,
       "qfq_checked": true
     },
     {
       "code": "sh600276",
       "name": "恒瑞医药",
       "date": "2026-11-20",
-      "age": 14,
+      "age": 15,
       "level": "bi",
       "types": "2",
       "resonance": true,
       "sure": true,
       "buy_price": 45.76,
-      "close": 48.78,
-      "gain_pct": 6.6,
-      "ma": 46.989,
+      "close": 48.65,
+      "gain_pct": 6.32,
+      "ma": 47.084,
       "qfq_checked": true
     }
   ]
