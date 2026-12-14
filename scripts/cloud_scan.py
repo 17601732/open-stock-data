@@ -270,7 +270,7 @@ def index_bull_from_zip(zip_path: Path) -> bool | None:
             for info in archive.infolist():
                 if info.filename.replace("\\", "/").endswith("/lday/" + suffix):
                     try:
-                        rows = parse_day_bytes(archive.read(info), suffix[:-4], 0)
+                        rows = parse_day_bytes(archive.read(info), suffix[:-4], 10**9)
                     except Exception:  # noqa: BLE001
                         continue
                     if len(rows) >= 20:
