@@ -1,0 +1,65 @@
+name: Scan CN Chan Scorecard (cloud)
+
+on:
+  schedule:
+    # 20:15 北京时间，晚于确定性买点工作流(20:00)，确保日线已入库
+    - cron: "15 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      recent_bars:
+        description: "买点距今天数上限"
+        required: false
+        default: "10"
+      partitions:
+        description: "代码哈希分区数（任务粒度）"
+        required: false
+        default: "70"
+      workers:
+        description: "并行进程数，0=自动按CPU核数"
+        required: false
+        default: "0"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: scan-cn-chan-scorecard
+      cancel-in-progress: false
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: python -m pip install --quiet requests
+
+      - name: Scan whole CN market with process pool
+        env:
+          RECENT: ${{ github.event.inputs.recent_bars || '10' }}
+          PARTS: ${{ github.event.inputs.partitions || '70' }}
+          WORKERS: ${{ github.event.inputs.workers || '0' }}
+        run: |
+          python -m scripts.cloud_scan \
+            --recent-bars "$RECENT" \
+            --partitions "$PARTS" \
+            --workers "$WORKERS" \
+            --out data/scan.json
+
+      - name: Commit scan.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/scan.json
+          if git diff --cached --quiet; then
+            echo "scan unchanged"
+          else
+            git commit -m "chore: chan scorecard scan $(date -u +%F)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
