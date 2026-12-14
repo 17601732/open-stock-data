@@ -1,0 +1,419 @@
+"""Cloud full-market Chan scorecard scan.
+
+Runs the same vendored chan.py core and the same raw TDX daily bars that the
+Android app's local ``scan()`` uses, but on the server with a process pool.
+Publishes a compact scorecard (grade / score / ATR / chase / market
+environment) for every symbol with a recent stable buy point, so the phone can
+skip the slow on-device scan.
+
+The market is split into ``--partitions`` code-hash buckets and processed by a
+pool of ``--workers`` processes (default: one per CPU core). Buckets are tasks,
+not processes: 70 partitions still run on a 2-core runner via task scheduling.
+
+Output: data/scan.json  (fields align with the app's ScanHit model)
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import logging
+import multiprocessing as mp
+import os
+import sys
+import zipfile
+from pathlib import Path
+from typing import Any
+
+from scripts.screen_cn_chan import (
+    BUY_TYPES,
+    CHAN_CONFIG,
+    DEFAULT_URL,
+    _to_dicts,
+    download,
+    is_a_stock,
+    iter_symbol_bars,
+    latest_trade_date,
+    load_names,
+    parse_day_bytes,
+)
+
+_CHAN_DIR = Path(__file__).resolve().parent / "vendor" / "chan"
+if str(_CHAN_DIR) not in sys.path:
+    sys.path.insert(0, str(_CHAN_DIR))
+
+from Chan import CChan  # noqa: E402
+from ChanConfig import CChanConfig  # noqa: E402
+from Common.CEnum import AUTYPE, KL_TYPE  # noqa: E402
+from DataAPI import ScreenAPI  # noqa: E402
+
+logger = logging.getLogger(__name__)
+
+STABLE_MIN_AGE = 2
+
+
+# ---------------------------------------------------------------------------
+# Scoring helpers — verbatim port of android_bridge.py so cloud and phone agree.
+# ---------------------------------------------------------------------------
+def _as_float(v: Any) -> float | None:
+    try:
+        f = float(v)
+        return round(f, 4)
+    except (TypeError, ValueError):
+        return None
+
+
+def _is_stable(bsp: Any, bars_len: int, last_line_idx: int) -> bool:
+    line = bsp.bi
+    if not bool(getattr(line, "is_sure", False)):
+        return False
+    line_idx = getattr(line, "idx", -1)
+    if line_idx < 0 or line_idx >= last_line_idx:
+        return False
+    idx = bsp.klu.idx
+    if idx < 0 or idx >= bars_len:
+        return False
+    return bars_len - 1 - idx >= STABLE_MIN_AGE
+
+
+def _atr_pct(bars: list[dict[str, Any]], idx: int, n: int = 20) -> float | None:
+    if not bars or idx is None or idx < 1:
+        return None
+    end = min(idx, len(bars) - 1)
+    start = max(1, end - n + 1)
+    trs = []
+    for j in range(start, end + 1):
+        h = bars[j]["high"]
+        lo = bars[j]["low"]
+        pc = bars[j - 1]["close"]
+        trs.append(max(h - lo, abs(h - pc), abs(lo - pc)))
+    if not trs:
+        return None
+    c = bars[end]["close"]
+    if not c:
+        return None
+    return round((sum(trs) / len(trs)) / c * 100, 2)
+
+
+def _chase_pct(bars: list[dict[str, Any]], anchor_idx: int) -> float | None:
+    if not bars or anchor_idx is None:
+        return None
+    a = max(0, min(anchor_idx, len(bars) - 1))
+    low = bars[a]["low"]
+    cur = bars[-1]["close"]
+    if not low or not cur:
+        return None
+    return round((cur / low - 1) * 100, 2)
+
+
+def _score_point(
+    atr_pct: float | None,
+    chase_pct: float | None,
+    types: list[str],
+    buy: bool,
+    index_bull: bool | None,
+) -> tuple[int, str, list[str]]:
+    if not buy:
+        return 50, "B", []
+    score = 50
+    reasons: list[str] = []
+    if atr_pct is not None:
+        if atr_pct <= 3.0:
+            score += 20
+            reasons.append("低波动")
+        elif atr_pct <= 4.0:
+            score += 5
+        else:
+            score -= 25
+            reasons.append("高波动")
+    if chase_pct is not None:
+        if chase_pct < 3:
+            score += 10
+            reasons.append("贴锚点")
+        elif chase_pct < 8:
+            score += 5
+        elif chase_pct > 15:
+            score -= 20
+            reasons.append("追高")
+    if index_bull is True:
+        score += 15
+        reasons.append("大盘向上")
+    elif index_bull is False:
+        score -= 10
+        reasons.append("大盘向下")
+    ts = set(types or [])
+    if "3a" in ts:
+        score -= 40
+        reasons.append("3a弱信号")
+    if "3b" in ts:
+        score += 15
+    if "2s" in ts:
+        score += 5
+    score = max(0, min(100, int(round(score))))
+    grade = "A" if score >= 78 else ("B" if score >= 50 else "C")
+    return score, grade, reasons
+
+
+def _bsp_dict(
+    bsp: Any,
+    bars: list[dict[str, Any]],
+    level: str,
+    last_line_idx: int,
+    code: str = "",
+) -> dict[str, Any]:
+    raw_idx = bsp.klu.idx
+    idx = raw_idx
+    if idx < 0 or idx >= len(bars):
+        idx = max(0, min(idx, len(bars) - 1))
+    price = _as_float(bsp.bi.get_end_val())
+    date = bars[idx]["date"]
+    buy = bool(bsp.is_buy)
+    stable = _is_stable(bsp, len(bars), last_line_idx)
+    return {
+        "idx": idx,
+        "date": date,
+        "price": price,
+        "buy": buy,
+        "types": [str(t.value) for t in bsp.type],
+        "level": level,
+        "stable": stable,
+        "actionable": bool(buy and stable),
+        "barsSinceAnchor": int(max(0, len(bars) - 1 - raw_idx)),
+        "atrPct": _atr_pct(bars, idx),
+        "chasePct": _chase_pct(bars, raw_idx),
+    }
+
+
+def _latest_signal(
+    bsp: list[dict[str, Any]], seg_bsp: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    candidates = list(bsp) + list(seg_bsp)
+    if not candidates:
+        return None
+    stable = [x for x in candidates if x.get("actionable")]
+    if not stable:
+        return None
+    order = lambda x: (x["idx"], 1 if x["level"] == "seg" else 0)  # noqa: E731
+    return max(stable, key=order)
+
+
+# ---------------------------------------------------------------------------
+# Per-symbol analysis — same CChan setup as screen_cn_chan.analyze_bars.
+# ---------------------------------------------------------------------------
+def analyze_code(
+    code: str,
+    bars: list[tuple[str, float, float, float, float, int]],
+    name: str,
+    index_bull: bool | None,
+    recent_bars: int,
+) -> dict[str, Any] | None:
+    payload = _to_dicts(bars)
+    ScreenAPI.set_bars(payload)
+    try:
+        chan = CChan(
+            code=code,
+            data_src="custom:ScreenAPI.CScreenData",
+            lv_list=[KL_TYPE.K_DAY],
+            config=CChanConfig(dict(CHAN_CONFIG)),
+            autype=AUTYPE.QFQ,
+        )
+    finally:
+        ScreenAPI.clear_bars()
+
+    kl = chan[0]
+    bi_last = len(kl.bi_list) - 1
+    seg_last = len(kl.seg_list) - 1
+    bsp = sorted(
+        [_bsp_dict(x, payload, "bi", bi_last, code) for x in kl.bs_point_lst.getSortedBspList()],
+        key=lambda x: x["idx"],
+    )
+    seg_bsp = sorted(
+        [_bsp_dict(x, payload, "seg", seg_last, code) for x in kl.seg_bs_point_lst.getSortedBspList()],
+        key=lambda x: x["idx"],
+    )
+    latest = _latest_signal(bsp, seg_bsp)
+    if latest is None or not latest["buy"]:
+        return None
+    bars_ago = len(bars) - 1 - latest["idx"]
+    if bars_ago > recent_bars:
+        return None
+
+    score, grade, reasons = _score_point(
+        latest["atrPct"], latest["chasePct"], latest["types"], latest["buy"], index_bull,
+    )
+    return {
+        "code": code,
+        "name": name or "",
+        "buy": True,
+        "types": latest["types"],
+        "level": latest["level"],
+        "date": latest["date"],
+        "price": latest["price"],
+        "barsAgo": bars_ago,
+        "barsSinceAnchor": latest["barsSinceAnchor"],
+        "grade": grade,
+        "score": score,
+        "atrPct": latest["atrPct"] or 0.0,
+        "chasePct": latest["chasePct"] or 0.0,
+        "indexBull": index_bull,
+        "reasons": reasons,
+        "stable": True,
+        "confirmed": True,
+    }
+
+
+def index_bull_from_zip(zip_path: Path) -> bool | None:
+    """沪深300 (sh000300) 收盘是否在 MA20 上方；缺失则回退上证指数。"""
+    with zipfile.ZipFile(zip_path) as archive:
+        for suffix in ("sh000300.day", "sh000001.day"):
+            for info in archive.infolist():
+                if info.filename.replace("\\", "/").endswith("/lday/" + suffix):
+                    try:
+                        rows = parse_day_bytes(archive.read(info), suffix[:-4], 0)
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if len(rows) >= 20:
+                        closes = [r[4] for r in rows]
+                        return bool(closes[-1] > sum(closes[-20:]) / 20)
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Worker pool — globals are set through the initializer (fork inherits imports).
+# ---------------------------------------------------------------------------
+_W_ZIP: str = ""
+_W_BULL: bool | None = None
+_W_NAMES: dict[str, str] = {}
+_W_RECENT: int = 10
+
+
+def _worker_init(zip_path: str, bull: bool | None, names: dict[str, str], recent: int) -> None:
+    global _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT
+    _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT = zip_path, bull, names, recent
+
+
+def _worker(codes: list[str]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    code_set = set(codes)
+    for code, bars in iter_symbol_bars(Path(_W_ZIP), 0, code_set):
+        try:
+            hit = analyze_code(code, bars, _W_NAMES.get(code, ""), _W_BULL, _W_RECENT)
+            if hit is not None:
+                out.append(hit)
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("scan failed on %s: %s", code, exc)
+    return out
+
+
+def collect_codes(zip_path: Path, names: dict[str, str]) -> list[str]:
+    codes: list[str] = []
+    with zipfile.ZipFile(zip_path) as archive:
+        for info in archive.infolist():
+            name = info.filename.replace("\\", "/")
+            if not name.endswith(".day") or "/lday/" not in name:
+                continue
+            parts = name.split("/")
+            market = parts[-3] if len(parts) >= 3 else ""
+            code = Path(parts[-1]).stem
+            if market not in {"sh", "sz", "bj"} or not code.startswith(market):
+                continue
+            if not is_a_stock(code):
+                continue
+            label = names.get(code, "")
+            if "ST" in label.upper() or "退" in label:
+                continue
+            codes.append(code)
+    return sorted(set(codes))
+
+
+def run(
+    zip_path: Path,
+    names: dict[str, str],
+    *,
+    partitions: int,
+    workers: int,
+    recent_bars: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    trade_date = latest_trade_date(zip_path)
+    bull = index_bull_from_zip(zip_path)
+    codes = collect_codes(zip_path, names)
+    chunks = [codes[i::partitions] for i in range(partitions)]
+    chunks = [c for c in chunks if c]
+
+    stats: dict[str, Any] = {
+        "symbols": len(codes),
+        "partitions": partitions,
+        "workers": workers,
+        "trade_date": trade_date,
+        "indexBull": bull,
+    }
+    picks: list[dict[str, Any]] = []
+    effective_workers = max(1, min(workers, len(chunks)))
+    with mp.Pool(
+        effective_workers,
+        initializer=_worker_init,
+        initargs=(str(zip_path), bull, names, recent_bars),
+    ) as pool:
+        for part in pool.map(_worker, chunks):
+            picks.extend(part)
+
+    picks.sort(key=lambda p: (-p["score"], p["barsAgo"], p["code"]))
+    stats["hits"] = len(picks)
+    stats["gradeA"] = sum(1 for p in picks if p["grade"] == "A")
+    stats["gradeB"] = sum(1 for p in picks if p["grade"] == "B")
+    stats["gradeC"] = sum(1 for p in picks if p["grade"] == "C")
+    return picks, stats
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", default=DEFAULT_URL)
+    parser.add_argument("--zip", type=Path, default=None, help="use an existing hsjday.zip")
+    parser.add_argument("--symbols-dir", type=Path, default=Path("symbols"))
+    parser.add_argument("--out", type=Path, default=Path("data/scan.json"))
+    parser.add_argument(
+        "--partitions", type=int, default=70,
+        help="number of code-hash buckets (tasks), default 70",
+    )
+    parser.add_argument(
+        "--workers", type=int, default=0,
+        help="process count; 0 = CPU core count (capped by partition count)",
+    )
+    parser.add_argument(
+        "--recent-bars", type=int, default=10,
+        help="max bars since the confirmed buy point",
+    )
+    args = parser.parse_args()
+
+    workers = args.workers if args.workers > 0 else (os.cpu_count() or 2)
+    zip_path = args.zip if args.zip and args.zip.exists() else download(args.url, Path("/tmp/hsjday_scan.zip"))
+    names = load_names(args.symbols_dir)
+    picks, stats = run(
+        zip_path,
+        names,
+        partitions=max(1, args.partitions),
+        workers=workers,
+        recent_bars=args.recent_bars,
+    )
+    output = {
+        "generated": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "trade_date": stats.get("trade_date"),
+        "indexBull": stats.get("indexBull"),
+        "count": len(picks),
+        "filters": {
+            "recent_bars": args.recent_bars,
+            "partitions": args.partitions,
+            "workers": workers,
+        },
+        "stats": stats,
+        "picks": picks,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"count": len(picks), **stats}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
