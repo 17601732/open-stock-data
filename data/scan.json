@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-14T10:10:07Z",
+  "generated": "2026-12-14T10:17:04Z",
   "trade_date": "2026-12-14",
-  "indexBull": null,
+  "indexBull": false,
   "count": 131,
   "filters": {
     "recent_bars": 10,
@@ -13,11 +13,11 @@
     "partitions": 70,
     "workers": 4,
     "trade_date": "2026-12-14",
-    "indexBull": null,
+    "indexBull": false,
     "hits": 131,
-    "gradeA": 13,
-    "gradeB": 65,
-    "gradeC": 53
+    "gradeA": 1,
+    "gradeB": 61,
+    "gradeC": 69
   },
   "picks": [
     {
@@ -34,12 +34,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "A",
-      "score": 90,
+      "score": 80,
       "atrPct": 2.63,
       "chasePct": 4.24,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -56,14 +57,15 @@
       "price": 5.3,
       "barsAgo": 9,
       "barsSinceAnchor": 9,
-      "grade": "A",
-      "score": 85,
+      "grade": "B",
+      "score": 75,
       "atrPct": 2.52,
       "chasePct": 0.75,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "贴锚点"
+        "贴锚点",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -80,13 +82,14 @@
       "price": 8.13,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.21,
       "chasePct": 5.29,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -103,13 +106,14 @@
       "price": 17.25,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.24,
       "chasePct": 5.86,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -126,13 +130,14 @@
       "price": 22.72,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.57,
       "chasePct": 5.85,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -149,14 +154,15 @@
       "price": 4.66,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 1.73,
       "chasePct": 2.58,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "贴锚点"
+        "贴锚点",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -173,13 +179,14 @@
       "price": 2.78,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.23,
       "chasePct": 3.24,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -196,13 +203,14 @@
       "price": 15.75,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 1.74,
       "chasePct": 4.06,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -219,13 +227,14 @@
       "price": 34.76,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.23,
       "chasePct": 6.47,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -242,13 +251,14 @@
       "price": 7.47,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.98,
       "chasePct": 5.35,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -265,13 +275,14 @@
       "price": 31.88,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.05,
       "chasePct": 6.15,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -288,13 +299,14 @@
       "price": 53.52,
       "barsAgo": 7,
       "barsSinceAnchor": 7,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.54,
       "chasePct": 6.65,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -311,13 +323,14 @@
       "price": 2.18,
       "barsAgo": 7,
       "barsSinceAnchor": 7,
-      "grade": "A",
-      "score": 80,
+      "grade": "B",
+      "score": 70,
       "atrPct": 2.89,
       "chasePct": 7.8,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -335,12 +348,13 @@
       "barsAgo": 4,
       "barsSinceAnchor": 4,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.87,
       "chasePct": 5.49,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -358,12 +372,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 1.84,
       "chasePct": 4.91,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -381,12 +396,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.02,
       "chasePct": 4.36,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -404,12 +420,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.5,
       "chasePct": 5.88,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -427,12 +444,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.29,
       "chasePct": 8.94,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -450,12 +468,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.64,
       "chasePct": 6.04,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -473,12 +492,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.22,
       "chasePct": 4.72,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -496,12 +516,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 1.83,
       "chasePct": 5.77,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -519,12 +540,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.27,
       "chasePct": 4.67,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -542,12 +564,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 1.88,
       "chasePct": 5.49,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -565,12 +588,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.12,
       "chasePct": 4.47,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -588,12 +612,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.74,
       "chasePct": 7.57,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -611,12 +636,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.2,
       "chasePct": 4.35,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -634,12 +660,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.09,
       "chasePct": 3.54,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -657,12 +684,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.39,
       "chasePct": 5.55,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -680,12 +708,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.66,
       "chasePct": 5.88,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -703,12 +732,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.19,
       "chasePct": 3.35,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -726,12 +756,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.29,
       "chasePct": 6.12,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -749,12 +780,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.52,
       "chasePct": 3.67,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -772,12 +804,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.86,
       "chasePct": 7.07,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -795,12 +828,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.9,
       "chasePct": 5.73,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -818,12 +852,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.51,
       "chasePct": 7.09,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -841,12 +876,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.26,
       "chasePct": 6.79,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -864,12 +900,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.29,
       "chasePct": 9.57,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -887,12 +924,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 1.85,
       "chasePct": 9.13,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -910,12 +948,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.27,
       "chasePct": 8.33,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -933,12 +972,13 @@
       "barsAgo": 8,
       "barsSinceAnchor": 8,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.47,
       "chasePct": 5.25,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -956,12 +996,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.56,
       "chasePct": 8.69,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -979,12 +1020,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.35,
       "chasePct": 10.66,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1002,12 +1044,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 1.88,
       "chasePct": 10.71,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1025,12 +1068,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.74,
       "chasePct": 4.99,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1048,12 +1092,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "B",
-      "score": 75,
+      "score": 65,
       "atrPct": 2.85,
       "chasePct": 4.4,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1071,12 +1116,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 1.52,
       "chasePct": 14.49,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1094,12 +1140,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.45,
       "chasePct": 8.05,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1117,12 +1164,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.53,
       "chasePct": 8.23,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1140,12 +1188,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.88,
       "chasePct": 9.33,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1163,12 +1212,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.08,
       "chasePct": 11.13,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1186,12 +1236,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.8,
       "chasePct": 9.14,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1209,12 +1260,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.43,
       "chasePct": 12.16,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1232,12 +1284,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.89,
       "chasePct": 9.39,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1256,13 +1309,14 @@
       "barsAgo": 8,
       "barsSinceAnchor": 8,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.85,
       "chasePct": 16.8,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1280,12 +1334,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "B",
-      "score": 70,
+      "score": 60,
       "atrPct": 2.68,
       "chasePct": 9.14,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "低波动"
+        "低波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1303,11 +1358,13 @@
       "barsAgo": 7,
       "barsSinceAnchor": 7,
       "grade": "B",
-      "score": 65,
+      "score": 55,
       "atrPct": 3.45,
       "chasePct": 6.86,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1324,11 +1381,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 60,
+      "score": 50,
       "atrPct": 3.74,
       "chasePct": 3.97,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1345,11 +1404,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 60,
+      "score": 50,
       "atrPct": 3.42,
       "chasePct": 6.74,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1366,11 +1427,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "B",
-      "score": 60,
+      "score": 50,
       "atrPct": 3.69,
       "chasePct": 8.38,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1387,11 +1450,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "B",
-      "score": 60,
+      "score": 50,
       "atrPct": 3.33,
       "chasePct": 9.35,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1408,11 +1473,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "B",
-      "score": 60,
+      "score": 50,
       "atrPct": 3.05,
       "chasePct": 11.04,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1429,11 +1496,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "B",
-      "score": 60,
+      "score": 50,
       "atrPct": 3.79,
       "chasePct": 14.97,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1449,12 +1518,14 @@
       "price": 17.01,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.55,
       "chasePct": 10.7,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1470,12 +1541,14 @@
       "price": 5.53,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.25,
       "chasePct": 8.68,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1491,12 +1564,14 @@
       "price": 3.24,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.74,
       "chasePct": 8.64,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1512,12 +1587,14 @@
       "price": 6.11,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.25,
       "chasePct": 11.78,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1533,12 +1610,14 @@
       "price": 14.01,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.46,
       "chasePct": 13.49,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1554,14 +1633,15 @@
       "price": 5.69,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 1.87,
       "chasePct": 15.11,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1578,12 +1658,14 @@
       "price": 2.95,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 4.0,
       "chasePct": 8.14,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1599,12 +1681,14 @@
       "price": 11.72,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.05,
       "chasePct": 12.03,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1620,12 +1704,14 @@
       "price": 8.09,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.25,
       "chasePct": 10.01,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1641,12 +1727,14 @@
       "price": 14.36,
       "barsAgo": 6,
       "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.08,
       "chasePct": 10.17,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1662,12 +1750,14 @@
       "price": 7.21,
       "barsAgo": 10,
       "barsSinceAnchor": 10,
-      "grade": "B",
-      "score": 55,
+      "grade": "C",
+      "score": 45,
       "atrPct": 3.03,
       "chasePct": 13.87,
-      "indexBull": null,
-      "reasons": [],
+      "indexBull": false,
+      "reasons": [
+        "大盘向下"
+      ],
       "stable": true,
       "confirmed": true
     },
@@ -1683,14 +1773,15 @@
       "price": 12.49,
       "barsAgo": 5,
       "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 50,
+      "grade": "C",
+      "score": 40,
       "atrPct": 2.01,
       "chasePct": 18.09,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1707,14 +1798,15 @@
       "price": 21.86,
       "barsAgo": 7,
       "barsSinceAnchor": 7,
-      "grade": "B",
-      "score": 50,
+      "grade": "C",
+      "score": 40,
       "atrPct": 2.72,
       "chasePct": 15.55,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1731,14 +1823,15 @@
       "price": 24.91,
       "barsAgo": 9,
       "barsSinceAnchor": 9,
-      "grade": "B",
-      "score": 50,
+      "grade": "C",
+      "score": 40,
       "atrPct": 2.97,
       "chasePct": 15.34,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1755,14 +1848,15 @@
       "price": 13.53,
       "barsAgo": 10,
       "barsSinceAnchor": 10,
-      "grade": "B",
-      "score": 50,
+      "grade": "C",
+      "score": 40,
       "atrPct": 1.54,
       "chasePct": 39.32,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1779,14 +1873,15 @@
       "price": 23.93,
       "barsAgo": 10,
       "barsSinceAnchor": 10,
-      "grade": "B",
-      "score": 50,
+      "grade": "C",
+      "score": 40,
       "atrPct": 5.07,
       "chasePct": -2.76,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
-        "贴锚点"
+        "贴锚点",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1804,12 +1899,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "C",
-      "score": 40,
+      "score": 30,
       "atrPct": 3.78,
       "chasePct": 50.52,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1827,12 +1923,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "C",
-      "score": 40,
+      "score": 30,
       "atrPct": 3.81,
       "chasePct": 20.23,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1850,12 +1947,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 3.74,
       "chasePct": 22.02,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1873,12 +1971,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 9.19,
       "chasePct": 6.14,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1896,12 +1995,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 7.38,
       "chasePct": 6.47,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1919,12 +2019,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 8.61,
       "chasePct": 5.99,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -1942,12 +2043,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 1.94,
       "chasePct": 3.17,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
+        "大盘向下",
         "3a弱信号"
       ],
       "stable": true,
@@ -1966,12 +2068,13 @@
       "barsAgo": 7,
       "barsSinceAnchor": 7,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 2.67,
       "chasePct": 5.89,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
+        "大盘向下",
         "3a弱信号"
       ],
       "stable": true,
@@ -1990,12 +2093,13 @@
       "barsAgo": 8,
       "barsSinceAnchor": 8,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 3.38,
       "chasePct": 16.08,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2013,12 +2117,13 @@
       "barsAgo": 8,
       "barsSinceAnchor": 8,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 3.36,
       "chasePct": 20.35,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2036,12 +2141,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 5.63,
       "chasePct": 4.08,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2059,12 +2165,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 2.01,
       "chasePct": 3.62,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
+        "大盘向下",
         "3a弱信号"
       ],
       "stable": true,
@@ -2083,13 +2190,14 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "C",
-      "score": 35,
+      "score": 25,
       "atrPct": 9.19,
       "chasePct": -55.22,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
-        "贴锚点"
+        "贴锚点",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2107,12 +2215,13 @@
       "barsAgo": 4,
       "barsSinceAnchor": 4,
       "grade": "C",
-      "score": 30,
+      "score": 20,
       "atrPct": 5.65,
       "chasePct": 6.84,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2130,12 +2239,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 30,
+      "score": 20,
       "atrPct": 4.42,
       "chasePct": 6.15,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2153,12 +2263,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 30,
+      "score": 20,
       "atrPct": 4.13,
       "chasePct": 5.36,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2176,12 +2287,13 @@
       "barsAgo": 7,
       "barsSinceAnchor": 7,
       "grade": "C",
-      "score": 30,
+      "score": 20,
       "atrPct": 5.06,
       "chasePct": 11.91,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2199,12 +2311,13 @@
       "barsAgo": 8,
       "barsSinceAnchor": 8,
       "grade": "C",
-      "score": 30,
+      "score": 20,
       "atrPct": 2.47,
       "chasePct": 10.66,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "低波动",
+        "大盘向下",
         "3a弱信号"
       ],
       "stable": true,
@@ -2223,12 +2336,13 @@
       "barsAgo": 10,
       "barsSinceAnchor": 10,
       "grade": "C",
-      "score": 30,
+      "score": 20,
       "atrPct": 7.86,
       "chasePct": 7.25,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2246,12 +2360,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 5.05,
       "chasePct": 8.43,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2269,12 +2384,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 5.26,
       "chasePct": 9.69,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2292,12 +2408,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 5.08,
       "chasePct": 9.74,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2315,12 +2432,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 5.52,
       "chasePct": 13.49,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2338,12 +2456,13 @@
       "barsAgo": 5,
       "barsSinceAnchor": 5,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 5.31,
       "chasePct": 13.19,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2361,12 +2480,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 22.78,
       "chasePct": 14.0,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2384,12 +2504,13 @@
       "barsAgo": 6,
       "barsSinceAnchor": 6,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 4.5,
       "chasePct": 10.82,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2407,12 +2528,13 @@
       "barsAgo": 9,
       "barsSinceAnchor": 9,
       "grade": "C",
-      "score": 25,
+      "score": 15,
       "atrPct": 7.73,
       "chasePct": 13.33,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
-        "高波动"
+        "高波动",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2431,37 +2553,14 @@
       "barsAgo": 8,
       "barsSinceAnchor": 8,
       "grade": "C",
-      "score": 20,
+      "score": 10,
       "atrPct": 7.51,
       "chasePct": 48.48,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002696",
-      "name": "百洋股份",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2026-12-07",
-      "price": 6.19,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 10,
-      "atrPct": 12.48,
-      "chasePct": 21.65,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2479,13 +2578,14 @@
       "barsAgo": 4,
       "barsSinceAnchor": 4,
       "grade": "C",
-      "score": 5,
+      "score": 0,
       "atrPct": 9.16,
       "chasePct": 28.17,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2503,421 +2603,14 @@
       "barsAgo": 4,
       "barsSinceAnchor": 4,
       "grade": "C",
-      "score": 5,
+      "score": 0,
       "atrPct": 11.46,
       "chasePct": 23.03,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh603755",
-      "name": "日辰股份",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2026-12-07",
-      "price": 21.5,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 6.58,
-      "chasePct": 17.63,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh688775",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2026-12-07",
-      "price": 100.72,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 8.37,
-      "chasePct": 15.78,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh688795",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2026-12-07",
-      "price": 249.23,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 11.37,
-      "chasePct": 29.51,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002531",
-      "name": "天顺风能",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2026-12-07",
-      "price": 5.09,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 5.86,
-      "chasePct": 15.52,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600346",
-      "name": "恒力石化",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2026-12-03",
-      "price": 13.76,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 4.09,
-      "chasePct": 16.21,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600069",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2020-08-10",
-      "price": 0.18,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 17.5,
-      "chasePct": 55.56,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002499",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2023-04-04",
-      "price": 0.63,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 22.66,
-      "chasePct": 36.51,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002618",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2022-06-09",
-      "price": 0.71,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 13.47,
-      "chasePct": 77.46,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002770",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2022-06-10",
-      "price": 0.48,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 35.5,
-      "chasePct": 25.0,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz300262",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2024-06-05",
-      "price": 0.42,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 23.53,
-      "chasePct": 61.9,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh603157",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2022-04-29",
-      "price": 0.5,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 14.56,
-      "chasePct": 18.0,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000584",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2025-06-27",
-      "price": 0.21,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 61.59,
-      "chasePct": 38.1,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000003",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2002-02-01",
-      "price": 1.66,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 23.98,
-      "chasePct": 63.25,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000005",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2024-02-20",
-      "price": 0.63,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 7.17,
-      "chasePct": 31.75,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002070",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2019-06-24",
-      "price": 0.5,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 31.94,
-      "chasePct": 42.0,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz300064",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2022-06-10",
-      "price": 0.65,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 26.21,
-      "chasePct": 103.08,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
-      ],
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz301611",
-      "name": "珂玛科技",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2026-11-26",
-      "price": 52.8,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 5,
-      "atrPct": 9.28,
-      "chasePct": 48.52,
-      "indexBull": null,
-      "reasons": [
-        "高波动",
-        "追高"
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2938,10 +2631,136 @@
       "score": 0,
       "atrPct": 6.29,
       "chasePct": 5.99,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
+        "大盘向下",
         "3a弱信号"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh603755",
+      "name": "日辰股份",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 21.5,
+      "barsAgo": 5,
+      "barsSinceAnchor": 5,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 6.58,
+      "chasePct": 17.63,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh688775",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 100.72,
+      "barsAgo": 5,
+      "barsSinceAnchor": 5,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 8.37,
+      "chasePct": 15.78,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh688795",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 249.23,
+      "barsAgo": 5,
+      "barsSinceAnchor": 5,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 11.37,
+      "chasePct": 29.51,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002531",
+      "name": "天顺风能",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 5.09,
+      "barsAgo": 5,
+      "barsSinceAnchor": 5,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 5.86,
+      "chasePct": 15.52,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002696",
+      "name": "百洋股份",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 6.19,
+      "barsAgo": 5,
+      "barsSinceAnchor": 5,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 12.48,
+      "chasePct": 21.65,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2962,11 +2781,37 @@
       "score": 0,
       "atrPct": 11.77,
       "chasePct": 34.14,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
         "追高",
+        "大盘向下",
         "3a弱信号"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh600346",
+      "name": "恒力石化",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "bi",
+      "date": "2026-12-03",
+      "price": 13.76,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 4.09,
+      "chasePct": 16.21,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -2987,9 +2832,10 @@
       "score": 0,
       "atrPct": 4.14,
       "chasePct": 9.22,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
+        "大盘向下",
         "3a弱信号"
       ],
       "stable": true,
@@ -3011,11 +2857,37 @@
       "score": 0,
       "atrPct": 6.17,
       "chasePct": 20.19,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
         "追高",
+        "大盘向下",
         "3a弱信号"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh600069",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2020-08-10",
+      "price": 0.18,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 17.5,
+      "chasePct": 55.56,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
@@ -3036,10 +2908,286 @@
       "score": 0,
       "atrPct": 4.64,
       "chasePct": 9.23,
-      "indexBull": null,
+      "indexBull": false,
       "reasons": [
         "高波动",
+        "大盘向下",
         "3a弱信号"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002499",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2023-04-04",
+      "price": 0.63,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 22.66,
+      "chasePct": 36.51,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002618",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2022-06-09",
+      "price": 0.71,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 13.47,
+      "chasePct": 77.46,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002770",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2022-06-10",
+      "price": 0.48,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 35.5,
+      "chasePct": 25.0,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz300262",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2024-06-05",
+      "price": 0.42,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 23.53,
+      "chasePct": 61.9,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh603157",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2022-04-29",
+      "price": 0.5,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 14.56,
+      "chasePct": 18.0,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz000584",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2025-06-27",
+      "price": 0.21,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 61.59,
+      "chasePct": 38.1,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz000003",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2002-02-01",
+      "price": 1.66,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 23.98,
+      "chasePct": 63.25,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz000005",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2024-02-20",
+      "price": 0.63,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 7.17,
+      "chasePct": 31.75,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002070",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "bi",
+      "date": "2019-06-24",
+      "price": 0.5,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 31.94,
+      "chasePct": 42.0,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz300064",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "bi",
+      "date": "2022-06-10",
+      "price": 0.65,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 26.21,
+      "chasePct": 103.08,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
+      ],
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz301611",
+      "name": "珂玛科技",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2026-11-26",
+      "price": 52.8,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "grade": "C",
+      "score": 0,
+      "atrPct": 9.28,
+      "chasePct": 48.52,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "追高",
+        "大盘向下"
       ],
       "stable": true,
       "confirmed": true
