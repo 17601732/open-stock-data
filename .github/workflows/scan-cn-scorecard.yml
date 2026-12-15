@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/scan.json
+          git add data/scan.json data/scan_history/
           if git diff --cached --quiet; then
             echo "scan unchanged"
           else
