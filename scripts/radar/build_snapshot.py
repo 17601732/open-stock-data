@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import pandas as pd
 
-from scripts.radar import alt_inputs, board_score, contrib, pattern_signal, store
+from scripts.radar import alt_inputs, board_score, contrib, flow_inputs, pattern_signal, store
 from scripts.radar.config import RADAR_CONFIG
 from scripts.radar.indicators import (
     confirm_signals,
@@ -48,6 +48,20 @@ ALT_INDICATORS = [
      "direction": "hot_high", "note": "delta≈0.5 认购/认沽 IV 均值"},
     {"key": "alt_skew_50", "name": "50ETF 25Δ偏斜(skew)", "group": "波动", "unit": "百分点",
      "direction": "hot_low", "note": "25Δ认沽IV - 25Δ认购IV, 越高越恐慌"},
+]
+
+# 资金面 + 跨市场数据展示指标（fetch_flow_cross.py 产出）；同样只展示、不参与综合分
+FLOW_INDICATORS = [
+    {"key": "flow_northbound", "name": "北向资金20日净买入", "group": "资金", "unit": "亿元",
+     "direction": "hot_low", "note": "陆股通20日累计净买入, 正=外资流入; 东财历史口径"},
+    {"key": "flow_margin_slope", "name": "两融余额5日变化", "group": "资金", "unit": "亿元",
+     "direction": "hot_high", "note": "沪深融资余额合计的5日净变化, 正=杠杆加速"},
+    {"key": "flow_usdcny", "name": "美元兑人民币", "group": "跨市场", "unit": "元",
+     "direction": "hot_low", "note": "中间价, 贬值(数值升)通常压制风险偏好"},
+    {"key": "flow_us10y", "name": "美债10年期收益率", "group": "跨市场", "unit": "%",
+     "direction": "hot_low", "note": "全球无风险利率, 走高压制风险资产"},
+    {"key": "flow_copper", "name": "沪铜主力", "group": "跨市场", "unit": "元/吨",
+     "direction": "hot_high", "note": "全球需求/再通胀预期的商品代理"},
 ]
 
 
@@ -123,6 +137,70 @@ def _alt_contribution_rows(series: dict) -> list[dict]:
     """第二类指标按 A 的口径给出贡献度行; 样本不足(远少于 104 周)一律标 insufficient_history。"""
     rows = []
     for meta in ALT_INDICATORS:
+        s = series.get(meta["key"]) or []
+        row = _empty_contrib_row(meta["key"], meta["name"], meta["group"],
+                                 "自建样本不足 104 周, 无法做滚动样本外 IC/LOO(数据不可得或刚上线)", len(s))
+        if s:
+            row["sample_start"], row["sample_end"] = s[0][0], s[-1][0]
+        rows.append(row)
+    return rows
+
+
+def _flow_series(flow: dict) -> dict[str, list[tuple[str, float]]]:
+    """把资金面模块转成 {指标key: [(date, value)]}。"""
+    out: dict[str, list[tuple[str, float]]] = {}
+    nb = flow.get("northbound") or {}
+    if nb.get("available"):
+        out["flow_northbound"] = [(r["date"], r["value"]) for r in nb.get("series") or []
+                                  if r.get("value") is not None]
+    ms = flow.get("margin_slope") or {}
+    if ms.get("available"):
+        out["flow_margin_slope"] = [(r["date"], r.get("slope_5")) for r in ms.get("series") or []
+                                    if r.get("slope_5") is not None]
+    fb = flow.get("fx_bond") or {}
+    if fb.get("available"):
+        out["flow_usdcny"] = [(r["date"], r.get("usdcny")) for r in fb.get("series") or []
+                              if r.get("usdcny") is not None]
+        out["flow_us10y"] = [(r["date"], r.get("us10y")) for r in fb.get("series") or []
+                             if r.get("us10y") is not None]
+    cm = flow.get("commodity") or {}
+    if cm.get("available"):
+        out["flow_copper"] = [(r["date"], r.get("value")) for r in cm.get("series") or []
+                              if r.get("value") is not None]
+    return out
+
+
+def _flow_display(flow: dict) -> list[dict]:
+    """资金面指标行；无数据时显式写"数据不可得"，不填替代值。"""
+    series = _flow_series(flow)
+    rows = []
+    for meta in FLOW_INDICATORS:
+        s = series.get(meta["key"]) or []
+        vals = pd.Series([v for _, v in s], dtype=float).dropna()
+        row = {
+            "key": meta["key"], "name": meta["name"], "group": meta["group"],
+            "weight": 0, "direction": meta["direction"], "scored": False,
+            "unit": meta["unit"], "note": meta["note"], "flow": True,
+        }
+        if vals.empty:
+            row.update({"available": False, "value": None, "percentile": None,
+                        "date": None, "reason": "数据不可得", "percentile_basis": None})
+        else:
+            cur = float(vals.iloc[-1])
+            pct = round(float((vals <= cur).mean() * 100.0), 1) if len(vals) >= 30 else None
+            row.update({
+                "available": True, "value": round(cur, 4), "percentile": pct,
+                "date": s[-1][0],
+                "percentile_basis": f"自建样本(n={len(vals)})" if pct is not None else "样本不足",
+            })
+        rows.append(row)
+    return rows
+
+
+def _flow_contribution_rows(series: dict) -> list[dict]:
+    """资金面指标贡献度占位行（样本不足，标 insufficient_history，只展示不评估）。"""
+    rows = []
+    for meta in FLOW_INDICATORS:
         s = series.get(meta["key"]) or []
         row = _empty_contrib_row(meta["key"], meta["name"], meta["group"],
                                  "自建样本不足 104 周, 无法做滚动样本外 IC/LOO(数据不可得或刚上线)", len(s))
@@ -369,7 +447,8 @@ def build_snapshot(comp: pd.DataFrame, detail: pd.DataFrame, signals: pd.DataFra
                    anomalies: list[dict] | None = None,
                    tech: dict | None = None,
                    abtest: dict | None = None,
-                   alt: dict | None = None) -> dict:
+                   alt: dict | None = None,
+                   flow: dict | None = None) -> dict:
     """组装快照字典。"""
     weights = RADAR_CONFIG["composite"]["weights"]
     status = store.read_status()
@@ -437,6 +516,12 @@ def build_snapshot(comp: pd.DataFrame, detail: pd.DataFrame, signals: pd.DataFra
     alt_rows = _alt_display(alt)
     indicators.extend(alt_rows)
     alt_series = _alt_series(alt)
+
+    # 资金面 + 跨市场数据(北向/两融斜率/汇率/美债/商品): 同样只展示, 不进入综合分
+    flow = flow if flow is not None else flow_inputs.load_payload()
+    flow_rows = _flow_display(flow)
+    indicators.extend(flow_rows)
+    flow_series = _flow_series(flow)
 
     idx = store.read_frame("index_daily.parquet")
     px = pd.Series(dtype=float)
@@ -533,8 +618,9 @@ def build_snapshot(comp: pd.DataFrame, detail: pd.DataFrame, signals: pd.DataFra
             r["display_only"] = not r["in_weights"]
             r["insufficient_history"] = bool(
                 r.get("n_windows", 0) == 0 and not (r.get("ic") or {}).get("60"))
-        covered = {r["key"] for r in rows} | {m["key"] for m in ALT_INDICATORS}
+        covered = {r["key"] for r in rows} | {m["key"] for m in ALT_INDICATORS} | {m["key"] for m in FLOW_INDICATORS}
         rows.extend(_alt_contribution_rows(alt_series))
+        rows.extend(_flow_contribution_rows(flow_series))
         for key, m in meta_lookup.items():
             if key in covered:
                 continue
@@ -591,6 +677,8 @@ def build_snapshot(comp: pd.DataFrame, detail: pd.DataFrame, signals: pd.DataFra
         "仅用于排序与展示, 未据此重算综合分权重(权重未动)",
         "第二类数据(宽基ETF份额/股指期货基差/期权IV与skew)仅展示, 不进入综合分; "
         "深市159919份额与中金所官方结算接口不可得, 均显式标注为数据不可得",
+        "资金面与跨市场数据(北向资金/两融斜率/美元人民币/美债/沪铜)仅展示, 不进入综合分; "
+        "各源取不到时显式标注为数据不可得, 不做替代值",
     ]
 
     try:
@@ -650,6 +738,7 @@ def build_snapshot(comp: pd.DataFrame, detail: pd.DataFrame, signals: pd.DataFra
         "indicators": indicators,
         "indicator_contributions": contrib_payload,
         "alt_indicators": alt,
+        "flow_indicators": flow,
         "series": series.to_dict("records"),
         "signals": sig.to_dict("records") if len(sig) else [],
         "backtest": backtest_result,
