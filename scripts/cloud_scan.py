@@ -141,7 +141,7 @@ def _candle_flags(bars: list[dict[str, Any]]) -> list[str]:
         and body / c < 0.01
         and upper >= body * 2
         and lower <= body
-        and rise > 0.03
+        and rise > 0.01
     ):
         flags.append("射击之星")
 
