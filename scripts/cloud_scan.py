@@ -107,12 +107,62 @@ def _chase_pct(bars: list[dict[str, Any]], anchor_idx: int) -> float | None:
     return round((cur / low - 1) * 100, 2)
 
 
+def _candle_flags(bars: list[dict[str, Any]]) -> list[str]:
+    """识别扫描日当天的顶部/风险 K 线形态，用于否决追高与提示止盈。"""
+    if not bars:
+        return []
+    i = len(bars) - 1
+    b = bars[i]
+    try:
+        o = float(b["open"])
+        h = float(b["high"])
+        l = float(b["low"])
+        c = float(b["close"])
+        v = float(b.get("volume") or 0.0)
+    except (TypeError, ValueError, KeyError):
+        return []
+    if c <= 0 or h <= l:
+        return []
+    body = abs(c - o)
+    upper = h - max(o, c)
+    lower = min(o, c) - l
+    rng = h - l
+    flags: list[str] = []
+
+    rise = 0.0
+    if i >= 5:
+        prev = float(bars[i - 5].get("close") or 0.0)
+        if prev > 0:
+            rise = c / prev - 1.0
+
+    # 射击之星 / 避雷针：长上影、小实体、出现在一段上涨之后。
+    if (
+        upper / rng >= 0.5
+        and body / c < 0.01
+        and upper >= body * 2
+        and lower <= body
+        and rise > 0.03
+    ):
+        flags.append("射击之星")
+
+    # 放量滞涨：量能放大但价格几乎不涨，上影明显。
+    if i >= 5 and v > 0:
+        vols = [float(x.get("volume") or 0.0) for x in bars[i - 5:i]]
+        ma5 = sum(vols) / len(vols) if vols else 0.0
+        chg = c / max(float(bars[i - 1].get("close") or 0.0), 1e-9) - 1.0
+        if ma5 > 0 and v / ma5 >= 1.5 and chg < 0.01 and upper >= body:
+            flags.append("放量滞涨")
+
+    return flags
+
+
 def _score_point(
     atr_pct: float | None,
     chase_pct: float | None,
     types: list[str],
     buy: bool,
     index_bull: bool | None,
+    risk_flags: list[str] | None = None,
 ) -> tuple[int, str, list[str]]:
     if not buy:
         return 50, "B", []
@@ -150,6 +200,12 @@ def _score_point(
         score += 15
     if "2s" in ts:
         score += 5
+    for flag in risk_flags or []:
+        if flag == "射击之星":
+            score -= 20
+        elif flag == "放量滞涨":
+            score -= 10
+        reasons.append(flag)
     score = max(0, min(100, int(round(score))))
     grade = "A" if score >= 78 else ("B" if score >= 50 else "C")
     return score, grade, reasons
@@ -198,6 +254,20 @@ def _latest_signal(
     return max(stable, key=order)
 
 
+def _latest_watch(
+    bsp: list[dict[str, Any]], seg_bsp: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """最新一个已出现但尚未确认的买点，用于观察池（只展示、不推荐买入）。"""
+    candidates = [
+        x for x in (list(bsp) + list(seg_bsp))
+        if x.get("buy") and not x.get("actionable")
+    ]
+    if not candidates:
+        return None
+    order = lambda x: (x["idx"], 1 if x["level"] == "seg" else 0)  # noqa: E731
+    return max(candidates, key=order)
+
+
 # ---------------------------------------------------------------------------
 # Per-symbol analysis — same CChan setup as screen_cn_chan.analyze_bars.
 # ---------------------------------------------------------------------------
@@ -233,34 +303,53 @@ def analyze_code(
         key=lambda x: x["idx"],
     )
     latest = _latest_signal(bsp, seg_bsp)
-    if latest is None or not latest["buy"]:
-        return None
-    bars_ago = len(bars) - 1 - latest["idx"]
-    if bars_ago > recent_bars:
-        return None
+    watch_sig = _latest_watch(bsp, seg_bsp)
+    risk_flags = _candle_flags(payload)
 
-    score, grade, reasons = _score_point(
-        latest["atrPct"], latest["chasePct"], latest["types"], latest["buy"], index_bull,
-    )
-    return {
-        "code": code,
-        "name": name or "",
-        "buy": True,
-        "types": latest["types"],
-        "level": latest["level"],
-        "date": latest["date"],
-        "price": latest["price"],
-        "barsAgo": bars_ago,
-        "barsSinceAnchor": latest["barsSinceAnchor"],
-        "grade": grade,
-        "score": score,
-        "atrPct": latest["atrPct"] or 0.0,
-        "chasePct": latest["chasePct"] or 0.0,
-        "indexBull": index_bull,
-        "reasons": reasons,
-        "stable": True,
-        "confirmed": True,
-    }
+    def build_item(sig: dict[str, Any] | None, is_watch: bool) -> dict[str, Any] | None:
+        if sig is None or not sig.get("buy"):
+            return None
+        ago = len(bars) - 1 - sig["idx"]
+        if ago > recent_bars:
+            return None
+        chase = float(sig["chasePct"] or 0.0)
+        if is_watch:
+            mode = "watch"
+        elif ago > 3 or chase > 3 or risk_flags:
+            mode = "pullback"
+        else:
+            mode = "open"
+        score, grade, reasons = _score_point(
+            sig["atrPct"], chase, sig["types"], True, index_bull, risk_flags,
+        )
+        return {
+            "code": code,
+            "name": name or "",
+            "buy": True,
+            "types": sig["types"],
+            "level": sig["level"],
+            "date": sig["date"],
+            "price": sig["price"],
+            "barsAgo": ago,
+            "barsSinceAnchor": sig["barsSinceAnchor"],
+            "grade": grade,
+            "score": score,
+            "atrPct": sig["atrPct"] or 0.0,
+            "chasePct": chase,
+            "indexBull": index_bull,
+            "reasons": reasons,
+            "riskFlags": risk_flags,
+            "entryMode": mode,
+            "watch": is_watch,
+            "stable": not is_watch,
+            "confirmed": not is_watch,
+        }
+
+    pick = build_item(latest, False)
+    watch = build_item(watch_sig, True)
+    if pick is None and watch is None:
+        return None
+    return {"pick": pick, "watch": watch}
 
 
 def index_bull_from_zip(zip_path: Path) -> bool | None:
@@ -293,17 +382,21 @@ def _worker_init(zip_path: str, bull: bool | None, names: dict[str, str], recent
     _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT = zip_path, bull, names, recent
 
 
-def _worker(codes: list[str]) -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
+def _worker(codes: list[str]) -> dict[str, list[dict[str, Any]]]:
+    picks: list[dict[str, Any]] = []
+    watch: list[dict[str, Any]] = []
     code_set = set(codes)
     for code, bars in iter_symbol_bars(Path(_W_ZIP), 0, code_set):
         try:
-            hit = analyze_code(code, bars, _W_NAMES.get(code, ""), _W_BULL, _W_RECENT)
-            if hit is not None:
-                out.append(hit)
+            result = analyze_code(code, bars, _W_NAMES.get(code, ""), _W_BULL, _W_RECENT)
+            if result is not None:
+                if result.get("pick") is not None:
+                    picks.append(result["pick"])
+                if result.get("watch") is not None:
+                    watch.append(result["watch"])
         except Exception as exc:  # noqa: BLE001
             logger.debug("scan failed on %s: %s", code, exc)
-    return out
+    return {"picks": picks, "watch": watch}
 
 
 def collect_codes(zip_path: Path, names: dict[str, str]) -> list[str]:
@@ -334,7 +427,7 @@ def run(
     partitions: int,
     workers: int,
     recent_bars: int,
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     trade_date = latest_trade_date(zip_path)
     bull = index_bull_from_zip(zip_path)
     codes = collect_codes(zip_path, names)
@@ -349,6 +442,7 @@ def run(
         "indexBull": bull,
     }
     picks: list[dict[str, Any]] = []
+    watch: list[dict[str, Any]] = []
     effective_workers = max(1, min(workers, len(chunks)))
     with mp.Pool(
         effective_workers,
@@ -356,14 +450,20 @@ def run(
         initargs=(str(zip_path), bull, names, recent_bars),
     ) as pool:
         for part in pool.map(_worker, chunks):
-            picks.extend(part)
+            picks.extend(part.get("picks", []))
+            watch.extend(part.get("watch", []))
 
-    picks.sort(key=lambda p: (-p["score"], p["barsAgo"], p["code"]))
+    order = lambda p: (-p["score"], p["barsAgo"], p["code"])  # noqa: E731
+    picks.sort(key=order)
+    watch.sort(key=order)
+    watch = watch[:300]
     stats["hits"] = len(picks)
+    stats["watch"] = len(watch)
     stats["gradeA"] = sum(1 for p in picks if p["grade"] == "A")
     stats["gradeB"] = sum(1 for p in picks if p["grade"] == "B")
     stats["gradeC"] = sum(1 for p in picks if p["grade"] == "C")
-    return picks, stats
+    stats["riskFlags"] = sum(1 for p in picks if p.get("riskFlags"))
+    return picks, watch, stats
 
 
 def main() -> None:
@@ -390,7 +490,7 @@ def main() -> None:
     workers = args.workers if args.workers > 0 else (os.cpu_count() or 2)
     zip_path = args.zip if args.zip and args.zip.exists() else download(args.url, Path("/tmp/hsjday_scan.zip"))
     names = load_names(args.symbols_dir)
-    picks, stats = run(
+    picks, watch, stats = run(
         zip_path,
         names,
         partitions=max(1, args.partitions),
@@ -402,6 +502,7 @@ def main() -> None:
         "trade_date": stats.get("trade_date"),
         "indexBull": stats.get("indexBull"),
         "count": len(picks),
+        "watchCount": len(watch),
         "filters": {
             "recent_bars": args.recent_bars,
             "partitions": args.partitions,
@@ -409,6 +510,7 @@ def main() -> None:
         },
         "stats": stats,
         "picks": picks,
+        "watch": watch,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(output, ensure_ascii=False, indent=2) + "\n"
@@ -423,7 +525,7 @@ def main() -> None:
         archive.parent.mkdir(parents=True, exist_ok=True)
         archive.write_text(payload, encoding="utf-8")
         logging.info("archived %s", archive)
-    print(json.dumps({"count": len(picks), **stats}, ensure_ascii=False))
+    print(json.dumps({"count": len(picks), "watch": len(watch), **stats}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
