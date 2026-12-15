@@ -277,7 +277,10 @@ def analyze_code(
     name: str,
     index_bull: bool | None,
     recent_bars: int,
+    trade_date: str = "",
 ) -> dict[str, Any] | None:
+    if trade_date and bars and str(bars[-1][0])[:10] != trade_date:
+        return None
     payload = _to_dicts(bars)
     ScreenAPI.set_bars(payload)
     try:
@@ -375,11 +378,16 @@ _W_ZIP: str = ""
 _W_BULL: bool | None = None
 _W_NAMES: dict[str, str] = {}
 _W_RECENT: int = 10
+_W_TRADE_DATE: str = ""
 
 
-def _worker_init(zip_path: str, bull: bool | None, names: dict[str, str], recent: int) -> None:
-    global _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT
-    _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT = zip_path, bull, names, recent
+def _worker_init(
+    zip_path: str, bull: bool | None, names: dict[str, str], recent: int, trade_date: str,
+) -> None:
+    global _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT, _W_TRADE_DATE
+    _W_ZIP, _W_BULL, _W_NAMES, _W_RECENT, _W_TRADE_DATE = (
+        zip_path, bull, names, recent, trade_date,
+    )
 
 
 def _worker(codes: list[str]) -> dict[str, list[dict[str, Any]]]:
@@ -388,7 +396,9 @@ def _worker(codes: list[str]) -> dict[str, list[dict[str, Any]]]:
     code_set = set(codes)
     for code, bars in iter_symbol_bars(Path(_W_ZIP), 0, code_set):
         try:
-            result = analyze_code(code, bars, _W_NAMES.get(code, ""), _W_BULL, _W_RECENT)
+            result = analyze_code(
+                code, bars, _W_NAMES.get(code, ""), _W_BULL, _W_RECENT, _W_TRADE_DATE,
+            )
             if result is not None:
                 if result.get("pick") is not None:
                     picks.append(result["pick"])
@@ -447,7 +457,7 @@ def run(
     with mp.Pool(
         effective_workers,
         initializer=_worker_init,
-        initargs=(str(zip_path), bull, names, recent_bars),
+        initargs=(str(zip_path), bull, names, recent_bars, trade_date),
     ) as pool:
         for part in pool.map(_worker, chunks):
             picks.extend(part.get("picks", []))
