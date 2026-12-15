@@ -64,6 +64,7 @@ STEP_TIMEOUTS = {
     "option_pcr": 600,
     "holder_change": 1800,
     "alt": 900,
+    "flow": 900,
 }
 DEFAULT_STEP_TIMEOUT = 600
 
@@ -856,6 +857,25 @@ def fetch_alt_inputs() -> dict:
     return payload
 
 
+def fetch_flow_inputs() -> dict:
+    """资金面 + 跨市场数据: 北向资金 / 两融斜率 / 美元人民币 / 美债 / 沪铜。
+
+    每个源独立失败不影响其它源; 取不到的源在 payload 里显式标 available=false。
+    只展示、不参与综合分。
+    """
+    from scripts.radar import flow_inputs
+
+    idx = store.read_frame("index_daily.parquet")
+    dates = sorted({str(d)[:10] for d in pd.to_datetime(idx["date"])}) if not idx.empty else []
+    payload = flow_inputs.build_flow_module(dates)
+    flow_inputs.save_payload(payload)
+    ok = {k: bool((payload.get(k) or {}).get("available"))
+          for k in ("northbound", "margin_slope", "fx_bond", "commodity")}
+    store.update_status("flow", status="ok" if any(ok.values()) else "failed",
+                        sources=ok, asof=payload.get("asof"))
+    return payload
+
+
 def fetch_all(full: bool = False, with_holders: bool = False, skip_stocks: bool = False) -> dict:
     """按顺序抓取全部输入; 单源失败不影响其它源。"""
     started = datetime.now().isoformat(timespec="seconds")
@@ -873,6 +893,7 @@ def fetch_all(full: bool = False, with_holders: bool = False, skip_stocks: bool 
         ("margin_daily", fetch_margin),
         ("valuation", fetch_valuation),
         ("alt", fetch_alt_inputs),
+        ("flow", fetch_flow_inputs),
     ]
     if not skip_stocks:
         steps.insert(3, ("stock_daily", lambda: fetch_stock_daily(full)))
