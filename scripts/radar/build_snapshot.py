@@ -53,7 +53,7 @@ ALT_INDICATORS = [
 # 资金面 + 跨市场数据展示指标（fetch_flow_cross.py 产出）；同样只展示、不参与综合分
 FLOW_INDICATORS = [
     {"key": "flow_northbound", "name": "北向资金20日净买入", "group": "资金", "unit": "亿元",
-     "direction": "hot_low", "note": "陆股通20日累计净买入, 正=外资流入; 东财历史口径"},
+     "direction": "hot_low", "note": "陆股通20日累计净买入, 正=外资流入; 日频自2024-08停止披露, 取最后有效披露日"},
     {"key": "flow_margin_slope", "name": "两融余额5日变化", "group": "资金", "unit": "亿元",
      "direction": "hot_high", "note": "沪深融资余额合计的5日净变化, 正=杠杆加速"},
     {"key": "flow_usdcny", "name": "美元兑人民币", "group": "跨市场", "unit": "元",
