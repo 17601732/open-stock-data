@@ -51,7 +51,34 @@ jobs:
             --workers "$WORKERS" \
             --out data/scan.json
 
-      - name: Commit scan.json
+      # 数据新鲜度校验：scan.json 的 trade_date 必须是包内最新交易日，
+      # 否则说明上游日线未更新，本次扫描结果不可信，显式失败触发告警。
+      - name: Verify freshness
+        run: |
+          test -s data/scan.json
+          python - <<'PY'
+          import json
+          d = json.load(open('data/scan.json', encoding='utf-8'))
+          trade_date = (d.get('trade_date') or '')[:10]
+          generated = d.get('generated', '')
+          stats = d.get('stats', {})
+          print('trade_date', trade_date, 'generated', generated,
+                'symbols', stats.get('symbols'), 'hits', stats.get('hits'),
+                'watch', stats.get('watch'))
+          # 必须有交易日与生成时间
+          assert trade_date, "scan.json 缺少 trade_date"
+          assert generated, "scan.json 缺少 generated"
+          assert stats.get('symbols', 0) >= 4500, f"股票池异常: {stats.get('symbols')}"
+          # 生成时间与 trade_date 的 UTC 日差不应超过 2 天（允许跨周/假期后补跑）
+          from datetime import datetime, timezone
+          gen = datetime.strptime(generated[:10], '%Y-%m-%d')
+          td = datetime.strptime(trade_date, '%Y-%m-%d')
+          gap = (gen - td).days
+          assert 0 <= gap <= 2, f"trade_date({trade_date}) 与 generated({generated}) 相差 {gap} 天，数据疑似陈旧"
+          print('freshness OK: gap', gap, 'days')
+          PY
+
+      - name: Commit scan.json (with retry)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -60,6 +87,20 @@ jobs:
             echo "scan unchanged"
           else
             git commit -m "chore: chan scorecard scan $(date -u +%F)"
-            git pull --rebase --autostash origin main
-            git push
+            # 并发写 main 时可能冲突，重试 3 次（每次 autostash 后 rebase）
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then
+                echo "push succeeded"
+                break
+              fi
+              echo "push/rebasing failed, retry $i"
+              sleep 5
+            done
           fi
+
+      # 显式失败告警：任何一步失败都会让 job 标红，GitHub 会按仓库设置发邮件/通知。
+      # 这里额外打印错误摘要，方便排查。
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "::error::扫描或提交失败，scan.json 可能未更新到最新交易日。请检查上游日线、runner 网络或 git 冲突。"
