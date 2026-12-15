@@ -58,36 +58,31 @@ def _norm_date(s: pd.Series) -> pd.Series:
 
 # ---------------------------------------------------------------- 北向资金
 def northbound_module(dates: list[str], lookback: int = 300) -> dict:
-    """北向资金（陆股通）净买入。东财 fflow 接口可取历史日频。"""
-    import requests
+    """北向资金（陆股通）净买入。akshare stock_hsgt_hist_em 取历史日频。
+
+    注意：北向资金日频净买入自 2024-08 起停止披露，最新净买额可能为 NaN，
+    这里用最后一个有效净买额日期作为 asof，并显式标注披露口径。
+    """
+    import akshare as ak
 
     cache = _load("northbound.csv")
     have = set(cache["date"].astype(str)) if not cache.empty else set()
     todo = [d for d in dates[-lookback:] if d not in have]
 
     def pull():
-        # 北向资金历史日频：东财数据中心
-        u = ("https://push2his.eastmoney.com/api/qt/kamt.kline/get"
-             "?fields1=f1,f2,f3,f4&fields2=f51,f52,f53,f54,f55,f56"
-             "&klt=101&lmt=3000")
-        r = requests.get(u, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-        r.raise_for_status()
-        klines = (r.json().get("data") or {}).get("hk2sh") or []
-        rows = []
-        for line in klines:
-            p = line.split(",")
-            if len(p) < 6:
-                continue
-            date = p[0]
-            # f52=当日北向净买入(亿, 东财口径 hk2sh+hk2sz 近似)
-            try:
-                net = float(p[1])
-            except (TypeError, ValueError):
-                net = np.nan
-            rows.append({"date": date, "net": net})
-        return pd.DataFrame(rows)
+        df = ak.stock_hsgt_hist_em(symbol="北向资金")
+        if df.empty:
+            return pd.DataFrame()
+        dcol = [c for c in df.columns if "日期" in c]
+        ncol = [c for c in df.columns if "当日成交净买额" in c]
+        if not dcol or not ncol:
+            return pd.DataFrame()
+        out = pd.DataFrame({"date": _norm_date(df[dcol[0]]),
+                            "net": pd.to_numeric(df[ncol[0]], errors="coerce")})
+        out = out.dropna(subset=["net"])
+        return out
 
-    got = _run(pull, 60)
+    got = _run(pull, 120)
     if got is None or got.empty:
         return {"available": False, "reason": "北向资金接口无返回"}
 
@@ -99,16 +94,20 @@ def northbound_module(dates: list[str], lookback: int = 300) -> dict:
     _save(cache, "northbound.csv")
 
     cache = cache.sort_values("date")
-    latest = cache["date"].max()
-    last_net = float(cache.iloc[-1]["net"])
-    net_20 = float(cache["net"].tail(20).sum())
-    hist = pd.DataFrame({"date": cache["date"],
-                         "value": cache["net"].round(2)}).tail(260)
+    cache["net"] = pd.to_numeric(cache["net"], errors="coerce")
+    valid = cache.dropna(subset=["net"])
+    if valid.empty:
+        return {"available": False, "reason": "北向资金净买额无有效值"}
+    latest = valid["date"].max()
+    last_net = float(valid.iloc[-1]["net"])
+    net_20 = float(valid["net"].tail(20).sum())
+    hist = pd.DataFrame({"date": valid["date"],
+                         "value": valid["net"].round(2)}).tail(260)
     return {
         "available": True, "asof": latest, "last_net": round(last_net, 2),
         "net_20d": round(net_20, 2),
         "series": hist.to_dict("records"),
-        "note": "北向资金(陆股通)日净买入，亿元，东财历史口径",
+        "note": "北向资金(陆股通)日净买入，亿元；日频自2024-08起停止披露，最新值为最后有效披露日",
     }
 
 
@@ -120,25 +119,29 @@ def margin_slope_module(dates: list[str], lookback: int = 300) -> dict:
     cache = _load("margin.csv")
 
     def pull_sh():
-        df = ak.macro_china_market_margin_sh()
+        # akshare>=1.20.48 起 macro_china_market_margin_sh 更名为 stock_margin_sse_js（无参）
+        fn = getattr(ak, "stock_margin_sse_js", None) or getattr(ak, "macro_china_market_margin_sh")
+        df = fn()
         df = df.rename(columns={c: "date" for c in df.columns if "日期" in c} |
                        {c: "balance" for c in df.columns if "融资余额" in c})
         if "date" not in df.columns or "balance" not in df.columns:
             return pd.DataFrame()
         out = df[["date", "balance"]].copy()
         out["date"] = _norm_date(out["date"])
-        out["balance"] = pd.to_numeric(out["balance"], errors="coerce")
+        out["balance"] = pd.to_numeric(out["balance"], errors="coerce") / 1e8  # 元 → 亿元
         return out
 
     def pull_sz():
-        df = ak.macro_china_market_margin_sz()
+        # akshare>=1.20.48 起 macro_china_market_margin_sz 更名为 stock_margin_szse_js（无参）
+        fn = getattr(ak, "stock_margin_szse_js", None) or getattr(ak, "macro_china_market_margin_sz")
+        df = fn()
         df = df.rename(columns={c: "date" for c in df.columns if "日期" in c} |
                        {c: "balance" for c in df.columns if "融资余额" in c})
         if "date" not in df.columns or "balance" not in df.columns:
             return pd.DataFrame()
         out = df[["date", "balance"]].copy()
         out["date"] = _norm_date(out["date"])
-        out["balance"] = pd.to_numeric(out["balance"], errors="coerce")
+        out["balance"] = pd.to_numeric(out["balance"], errors="coerce") / 1e8  # 元 → 亿元
         return out
 
     sh = _run(pull_sh, 120)
@@ -175,25 +178,40 @@ def fx_bond_module(dates: list[str], lookback: int = 300) -> dict:
     """美元兑人民币（离岸/中间价）、美元指数、美债10Y收益率。"""
     import akshare as ak
 
+    def _pick_col(cols, *needles):
+        for n in needles:
+            hit = [c for c in cols if n in c]
+            if hit:
+                return hit[0]
+        return None
+
     def pull_usdcny():
-        df = ak.currency_boc_sina(symbol="美元", start_date="20150101",
-                                  end_date=pd.Timestamp.now().strftime("%Y%m%d"))
+        # akshare>=1.20.44 起 currency_boc_sina 更名为 fx_boc_rate_sina
+        pull = getattr(ak, "fx_boc_rate_sina", None) or getattr(ak, "currency_boc_sina")
+        df = pull(symbol="美元", start_date="20150101",
+                  end_date=pd.Timestamp.now().strftime("%Y%m%d"))
         if df.empty:
             return pd.DataFrame()
-        dcol = [c for c in df.columns if "日期" in c or "date" in c.lower()][0]
-        ccol = [c for c in df.columns if "收盘" in c or "close" in c.lower()][0]
+        dcol = _pick_col(df.columns, "日期", "date")
+        ccol = _pick_col(df.columns, "央行中间价", "收盘", "close")
+        if dcol is None or ccol is None:
+            return pd.DataFrame()
         out = pd.DataFrame({"date": _norm_date(df[dcol]),
                             "usdcny": pd.to_numeric(df[ccol], errors="coerce")})
         return out
 
     def pull_us10y():
-        # 中债-美国国债收益率：ak.bond_zh_us_rate
-        df = ak.bond_zh_us_rate(start_date="20150101")
+        # akshare>=1.20.41 起 bond_zh_us_rate 更名为 bond_zh_us_yield_em
+        pull = getattr(ak, "bond_zh_us_yield_em", None) or getattr(ak, "bond_zh_us_rate")
+        df = pull(start_date="20150101")
         if df.empty:
             return pd.DataFrame()
-        dcol = [c for c in df.columns if "日期" in c][0]
+        dcol = _pick_col(df.columns, "日期", "date")
+        vcol = _pick_col(df.columns, "美国国债收益率10年", "10年")
+        if dcol is None or vcol is None:
+            return pd.DataFrame()
         out = pd.DataFrame({"date": _norm_date(df[dcol]),
-                            "us10y": pd.to_numeric(df["美国国债收益率10年"], errors="coerce")})
+                            "us10y": pd.to_numeric(df[vcol], errors="coerce")})
         return out
 
     usdcny = _run(pull_usdcny, 120)
@@ -238,8 +256,11 @@ def commodity_module(dates: list[str], lookback: int = 300) -> dict:
         df = ak.futures_zh_daily_sina(symbol="CU0")
         if df.empty:
             return pd.DataFrame()
-        dcol = [c for c in df.columns if "date" in c.lower()][0]
-        ccol = [c for c in df.columns if "close" in c.lower()][0]
+        dcol = [c for c in df.columns if "date" in c.lower()]
+        ccol = [c for c in df.columns if "close" in c.lower()]
+        if not dcol or not ccol:
+            return pd.DataFrame()
+        dcol, ccol = dcol[0], ccol[0]
         out = pd.DataFrame({"date": _norm_date(df[dcol]),
                             "copper": pd.to_numeric(df[ccol], errors="coerce")})
         return out
