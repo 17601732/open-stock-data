@@ -411,7 +411,18 @@ def main() -> None:
         "picks": picks,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    payload = json.dumps(output, ensure_ascii=False, indent=2) + "\n"
+    args.out.write_text(payload, encoding="utf-8")
+
+    # Daily archive: one immutable snapshot per trade date, used later for
+    # full-sample backtesting (signal date -> next-day open -> hold N days).
+    # Keyed by trade_date so re-runs on the same day simply overwrite.
+    trade_date = str(stats.get("trade_date") or "")[:10]
+    if trade_date:
+        archive = args.out.parent / "scan_history" / f"{trade_date}.json"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_text(payload, encoding="utf-8")
+        logging.info("archived %s", archive)
     print(json.dumps({"count": len(picks), **stats}, ensure_ascii=False))
 
 
