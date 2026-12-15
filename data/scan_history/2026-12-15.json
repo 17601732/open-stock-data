@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T13:05:55Z",
+  "generated": "2026-12-15T13:15:14Z",
   "trade_date": "2026-12-15",
   "indexBull": false,
   "count": 151,
@@ -17,40 +17,12 @@
     "indexBull": false,
     "hits": 151,
     "watch": 300,
-    "gradeA": 2,
-    "gradeB": 69,
-    "gradeC": 80,
-    "riskFlags": 6
+    "gradeA": 1,
+    "gradeB": 67,
+    "gradeC": 83,
+    "riskFlags": 12
   },
   "picks": [
-    {
-      "code": "sz000333",
-      "name": "美的集团",
-      "buy": true,
-      "types": [
-        "2",
-        "3b"
-      ],
-      "level": "bi",
-      "date": "2026-12-04",
-      "price": 90.08,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "A",
-      "score": 80,
-      "atrPct": 2.32,
-      "chasePct": 5.11,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
     {
       "code": "sz001965",
       "name": "招商公路",
@@ -325,33 +297,6 @@
       "confirmed": true
     },
     {
-      "code": "sh601607",
-      "name": "上海医药",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2026-12-04",
-      "price": 15.75,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "B",
-      "score": 70,
-      "atrPct": 1.74,
-      "chasePct": 4.76,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh603288",
       "name": "海天味业",
       "buy": true,
@@ -394,33 +339,6 @@
       "score": 70,
       "atrPct": 2.98,
       "chasePct": 4.95,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002352",
-      "name": "顺丰控股",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2026-12-04",
-      "price": 31.88,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "B",
-      "score": 70,
-      "atrPct": 2.05,
-      "chasePct": 5.74,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -772,33 +690,6 @@
       "score": 65,
       "atrPct": 1.88,
       "chasePct": 5.49,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600572",
-      "name": "康恩贝",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2026-12-07",
-      "price": 3.96,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 1.9,
-      "chasePct": 5.81,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -1378,33 +1269,6 @@
       "confirmed": true
     },
     {
-      "code": "sz000088",
-      "name": "盐田港",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2026-12-04",
-      "price": 4.39,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 2.29,
-      "chasePct": 9.34,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sz000089",
       "name": "深圳机场",
       "buy": true,
@@ -1621,27 +1485,31 @@
       "confirmed": true
     },
     {
-      "code": "sz000957",
-      "name": "中通客车",
+      "code": "sz000333",
+      "name": "美的集团",
       "buy": true,
       "types": [
-        "1p"
+        "2",
+        "3b"
       ],
       "level": "bi",
-      "date": "2026-12-07",
-      "price": 8.52,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
+      "date": "2026-12-04",
+      "price": 90.08,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
       "grade": "B",
       "score": 60,
-      "atrPct": 2.89,
-      "chasePct": 8.1,
+      "atrPct": 2.32,
+      "chasePct": 5.11,
       "indexBull": false,
       "reasons": [
         "低波动",
-        "大盘向下"
+        "大盘向下",
+        "射击之星"
       ],
-      "riskFlags": [],
+      "riskFlags": [
+        "射击之星"
+      ],
       "entryMode": "pullback",
       "watch": false,
       "stable": true,
@@ -1916,6 +1784,66 @@
       "confirmed": true
     },
     {
+      "code": "sh601607",
+      "name": "上海医药",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "bi",
+      "date": "2026-12-04",
+      "price": 15.75,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "grade": "B",
+      "score": 50,
+      "atrPct": 1.74,
+      "chasePct": 4.76,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "pullback",
+      "watch": false,
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz002352",
+      "name": "顺丰控股",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "bi",
+      "date": "2026-12-04",
+      "price": 31.88,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "grade": "B",
+      "score": 50,
+      "atrPct": 2.05,
+      "chasePct": 5.74,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "pullback",
+      "watch": false,
+      "stable": true,
+      "confirmed": true
+    },
+    {
       "code": "sh601921",
       "name": "浙版传媒",
       "buy": true,
@@ -1988,6 +1916,36 @@
         "大盘向下"
       ],
       "riskFlags": [],
+      "entryMode": "pullback",
+      "watch": false,
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sh600572",
+      "name": "康恩贝",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 3.96,
+      "barsAgo": 6,
+      "barsSinceAnchor": 6,
+      "grade": "C",
+      "score": 45,
+      "atrPct": 1.9,
+      "chasePct": 5.81,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
       "entryMode": "pullback",
       "watch": false,
       "stable": true,
@@ -2176,6 +2134,36 @@
       "confirmed": true
     },
     {
+      "code": "sz000088",
+      "name": "盐田港",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "bi",
+      "date": "2026-12-04",
+      "price": 4.39,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "grade": "C",
+      "score": 45,
+      "atrPct": 2.29,
+      "chasePct": 9.34,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "pullback",
+      "watch": false,
+      "stable": true,
+      "confirmed": true
+    },
+    {
       "code": "sz000951",
       "name": "中国重汽",
       "buy": true,
@@ -2301,6 +2289,36 @@
       "score": 40,
       "atrPct": 2.08,
       "chasePct": 9.89,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "pullback",
+      "watch": false,
+      "stable": true,
+      "confirmed": true
+    },
+    {
+      "code": "sz000957",
+      "name": "中通客车",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2026-12-07",
+      "price": 8.52,
+      "barsAgo": 6,
+      "barsSinceAnchor": 6,
+      "grade": "C",
+      "score": 40,
+      "atrPct": 2.89,
+      "chasePct": 8.1,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -6602,33 +6620,6 @@
       "confirmed": false
     },
     {
-      "code": "sh600572",
-      "name": "康恩贝",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "seg",
-      "date": "2026-12-07",
-      "price": 3.96,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 1.9,
-      "chasePct": 5.81,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh600575",
       "name": "淮河能源",
       "buy": true,
@@ -6845,33 +6836,6 @@
       "confirmed": false
     },
     {
-      "code": "sh601500",
-      "name": "通用股份",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2026-12-07",
-      "price": 3.01,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 2.83,
-      "chasePct": 5.32,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh601568",
       "name": "北元化工",
       "buy": true,
@@ -6995,33 +6959,6 @@
       "score": 65,
       "atrPct": 2.49,
       "chasePct": 4.76,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sz000650",
-      "name": "仁和药业",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2026-12-07",
-      "price": 4.65,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 1.95,
-      "chasePct": 4.09,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -7412,33 +7349,6 @@
       "confirmed": false
     },
     {
-      "code": "sh601607",
-      "name": "上海医药",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "seg",
-      "date": "2026-12-04",
-      "price": 15.75,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 1.74,
-      "chasePct": 4.76,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sz000089",
       "name": "深圳机场",
       "buy": true,
@@ -7735,33 +7645,6 @@
       "score": 60,
       "atrPct": 2.43,
       "chasePct": 10.7,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sz000957",
-      "name": "中通客车",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2026-12-07",
-      "price": 8.52,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 60,
-      "atrPct": 2.89,
-      "chasePct": 8.1,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -9191,6 +9074,36 @@
       "confirmed": false
     },
     {
+      "code": "sh600572",
+      "name": "康恩贝",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "seg",
+      "date": "2026-12-07",
+      "price": 3.96,
+      "barsAgo": 6,
+      "barsSinceAnchor": 6,
+      "grade": "C",
+      "score": 45,
+      "atrPct": 1.9,
+      "chasePct": 5.81,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
       "code": "sh600873",
       "name": "梅花生物",
       "buy": true,
@@ -9243,6 +9156,66 @@
       "confirmed": false
     },
     {
+      "code": "sh601500",
+      "name": "通用股份",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "seg",
+      "date": "2026-12-07",
+      "price": 3.01,
+      "barsAgo": 6,
+      "barsSinceAnchor": 6,
+      "grade": "C",
+      "score": 45,
+      "atrPct": 2.83,
+      "chasePct": 5.32,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000650",
+      "name": "仁和药业",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "seg",
+      "date": "2026-12-07",
+      "price": 4.65,
+      "barsAgo": 6,
+      "barsSinceAnchor": 6,
+      "grade": "C",
+      "score": 45,
+      "atrPct": 1.95,
+      "chasePct": 4.09,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
       "code": "sz002073",
       "name": "软控股份",
       "buy": true,
@@ -9289,6 +9262,36 @@
         "大盘向下"
       ],
       "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh601607",
+      "name": "上海医药",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "seg",
+      "date": "2026-12-04",
+      "price": 15.75,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "grade": "C",
+      "score": 45,
+      "atrPct": 1.74,
+      "chasePct": 4.76,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
       "entryMode": "watch",
       "watch": true,
       "stable": false,
@@ -9475,6 +9478,36 @@
       "score": 40,
       "atrPct": 2.08,
       "chasePct": 9.89,
+      "indexBull": false,
+      "reasons": [
+        "低波动",
+        "大盘向下",
+        "射击之星"
+      ],
+      "riskFlags": [
+        "射击之星"
+      ],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000957",
+      "name": "中通客车",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "seg",
+      "date": "2026-12-07",
+      "price": 8.52,
+      "barsAgo": 6,
+      "barsSinceAnchor": 6,
+      "grade": "C",
+      "score": 40,
+      "atrPct": 2.89,
+      "chasePct": 8.1,
       "indexBull": false,
       "reasons": [
         "低波动",
