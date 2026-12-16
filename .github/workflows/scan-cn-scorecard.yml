@@ -64,11 +64,13 @@ jobs:
           stats = d.get('stats', {})
           print('trade_date', trade_date, 'generated', generated,
                 'symbols', stats.get('symbols'), 'hits', stats.get('hits'),
-                'watch', stats.get('watch'))
+                'watch', stats.get('watch'), 'box', stats.get('box'))
           # 必须有交易日与生成时间
           assert trade_date, "scan.json 缺少 trade_date"
           assert generated, "scan.json 缺少 generated"
           assert stats.get('symbols', 0) >= 4500, f"股票池异常: {stats.get('symbols')}"
+          # 箱体下沿列表：新版扫描必须产出该字段（空列表也算正常）
+          assert isinstance(d.get('box'), list), "scan.json 缺少 box 字段(箱体下沿)"
           # 生成时间与 trade_date 的 UTC 日差不应超过 2 天（允许跨周/假期后补跑）
           from datetime import datetime, timezone
           gen = datetime.strptime(generated[:10], '%Y-%m-%d')
