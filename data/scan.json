@@ -1,9 +1,10 @@
 {
-  "generated": "2026-12-15T13:15:14Z",
+  "generated": "2026-12-16T01:34:16Z",
   "trade_date": "2026-12-15",
   "indexBull": false,
-  "count": 151,
+  "count": 124,
   "watchCount": 300,
+  "boxCount": 57,
   "filters": {
     "recent_bars": 10,
     "partitions": 70,
@@ -15,12 +16,13 @@
     "workers": 4,
     "trade_date": "2026-12-15",
     "indexBull": false,
-    "hits": 151,
+    "hits": 124,
     "watch": 300,
+    "box": 57,
     "gradeA": 1,
-    "gradeB": 67,
-    "gradeC": 83,
-    "riskFlags": 12
+    "gradeB": 65,
+    "gradeC": 58,
+    "riskFlags": 11
   },
   "picks": [
     {
@@ -234,33 +236,6 @@
       "reasons": [
         "低波动",
         "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh601268",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2014-04-17",
-      "price": 2.18,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "B",
-      "score": 70,
-      "atrPct": 2.89,
-      "chasePct": 7.8,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
         "大盘向下"
       ],
       "riskFlags": [],
@@ -1377,33 +1352,6 @@
       "confirmed": true
     },
     {
-      "code": "sh600263",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2012-01-18",
-      "price": 14.35,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 60,
-      "atrPct": 1.52,
-      "chasePct": 14.49,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh600273",
       "name": "嘉化能源",
       "buy": true,
@@ -2246,34 +2194,6 @@
       "confirmed": true
     },
     {
-      "code": "sh603213",
-      "name": "镇洋发展",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2026-11-26",
-      "price": 12.49,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 40,
-      "atrPct": 2.01,
-      "chasePct": 18.09,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh600897",
       "name": "厦门空港",
       "buy": true,
@@ -2362,62 +2282,6 @@
       "confirmed": true
     },
     {
-      "code": "sh600627",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2008-10-28",
-      "price": 24.91,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 40,
-      "atrPct": 2.97,
-      "chasePct": 15.34,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000522",
-      "name": "",
-      "buy": true,
-      "types": [
-        "3b"
-      ],
-      "level": "bi",
-      "date": "2013-02-27",
-      "price": 23.93,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 40,
-      "atrPct": 5.07,
-      "chasePct": -2.76,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh601818",
       "name": "光大银行",
       "buy": true,
@@ -2468,91 +2332,6 @@
         "大盘向下"
       ],
       "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600832",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2015-04-16",
-      "price": 15.4,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 3.78,
-      "chasePct": 50.52,
-      "indexBull": false,
-      "reasons": [
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600213",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2024-07-25",
-      "price": 5.29,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 3.81,
-      "chasePct": 20.23,
-      "indexBull": false,
-      "reasons": [
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh603056",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2025-12-31",
-      "price": 13.53,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 1.54,
-      "chasePct": 39.32,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "追高",
-        "大盘向下",
-        "放量滞涨"
-      ],
-      "riskFlags": [
-        "放量滞涨"
-      ],
       "entryMode": "pullback",
       "watch": false,
       "stable": true,
@@ -2695,33 +2474,6 @@
       "confirmed": true
     },
     {
-      "code": "sh600813",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2002-04-15",
-      "price": 3.68,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 5.63,
-      "chasePct": 4.08,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh603317",
       "name": "天味食品",
       "buy": true,
@@ -2767,34 +2519,6 @@
       "indexBull": false,
       "reasons": [
         "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000556",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2002-02-01",
-      "price": 3.35,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 9.19,
-      "chasePct": -55.22,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
         "大盘向下"
       ],
       "riskFlags": [],
@@ -2939,60 +2663,6 @@
       "confirmed": true
     },
     {
-      "code": "sz300114",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2025-02-05",
-      "price": 64.5,
-      "barsAgo": 7,
-      "barsSinceAnchor": 7,
-      "grade": "C",
-      "score": 20,
-      "atrPct": 5.06,
-      "chasePct": 11.91,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600139",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2023-02-13",
-      "price": 0.69,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 20,
-      "atrPct": 7.86,
-      "chasePct": 7.25,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh688026",
       "name": "",
       "buy": true,
@@ -3008,33 +2678,6 @@
       "score": 15,
       "atrPct": 9.54,
       "chasePct": 8.39,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600636",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2026-06-11",
-      "price": 1.5,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "C",
-      "score": 15,
-      "atrPct": 22.78,
-      "chasePct": 14.0,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -3278,33 +2921,6 @@
       "score": 15,
       "atrPct": 4.5,
       "chasePct": 11.45,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000616",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2023-05-31",
-      "price": 0.75,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 15,
-      "atrPct": 7.73,
-      "chasePct": 13.33,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -3686,63 +3302,6 @@
       "confirmed": true
     },
     {
-      "code": "sh600003",
-      "name": "",
-      "buy": true,
-      "types": [
-        "3a"
-      ],
-      "level": "bi",
-      "date": "2009-03-03",
-      "price": 3.22,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 6.17,
-      "chasePct": 20.19,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下",
-        "3a弱信号"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh600069",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2020-08-10",
-      "price": 0.18,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 17.5,
-      "chasePct": 55.56,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh600346",
       "name": "恒力石化",
       "buy": true,
@@ -3799,118 +3358,6 @@
       "confirmed": true
     },
     {
-      "code": "sz002499",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2023-04-04",
-      "price": 0.63,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 22.66,
-      "chasePct": 36.51,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002618",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2022-06-09",
-      "price": 0.71,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 13.47,
-      "chasePct": 77.46,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002770",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2022-06-10",
-      "price": 0.48,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 35.5,
-      "chasePct": 25.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz300262",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2024-06-05",
-      "price": 0.42,
-      "barsAgo": 8,
-      "barsSinceAnchor": 8,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 23.53,
-      "chasePct": 61.9,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
       "code": "sh600690",
       "name": "海尔智家",
       "buy": true,
@@ -3936,34 +3383,6 @@
       "riskFlags": [
         "射击之星"
       ],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sh603157",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2022-04-29",
-      "price": 0.5,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 14.56,
-      "chasePct": 18.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
       "entryMode": "pullback",
       "watch": false,
       "stable": true,
@@ -3996,206 +3415,9 @@
       "watch": false,
       "stable": true,
       "confirmed": true
-    },
-    {
-      "code": "sz000584",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2025-06-27",
-      "price": 0.21,
-      "barsAgo": 9,
-      "barsSinceAnchor": 9,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 61.59,
-      "chasePct": 38.1,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000003",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2002-02-01",
-      "price": 1.66,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 23.98,
-      "chasePct": 63.25,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz000005",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2024-02-20",
-      "price": 0.63,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 7.17,
-      "chasePct": 31.75,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz002070",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2019-06-24",
-      "price": 0.5,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 31.94,
-      "chasePct": 42.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz300064",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2022-06-10",
-      "price": 0.65,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 26.21,
-      "chasePct": 103.08,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
-    },
-    {
-      "code": "sz301611",
-      "name": "珂玛科技",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2026-11-26",
-      "price": 52.8,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 0,
-      "atrPct": 9.28,
-      "chasePct": 48.52,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "追高",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "pullback",
-      "watch": false,
-      "stable": true,
-      "confirmed": true
     }
   ],
   "watch": [
-    {
-      "code": "sz000406",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2",
-        "3b"
-      ],
-      "level": "seg",
-      "date": "2006-04-06",
-      "price": 10.06,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "A",
-      "score": 85,
-      "atrPct": 0.41,
-      "chasePct": 0.6,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
     {
       "code": "sh600036",
       "name": "招商银行",
@@ -4498,33 +3720,6 @@
       "reasons": [
         "低波动",
         "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600270",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2018-12-12",
-      "price": 20.19,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "B",
-      "score": 70,
-      "atrPct": 2.85,
-      "chasePct": 3.96,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
         "大盘向下"
       ],
       "riskFlags": [],
@@ -5883,68 +5078,6 @@
       "confirmed": false
     },
     {
-      "code": "sh601059",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2026-09-14",
-      "price": 15.41,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 2.4,
-      "chasePct": 0.97,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "贴锚点",
-        "大盘向下",
-        "放量滞涨"
-      ],
-      "riskFlags": [
-        "放量滞涨"
-      ],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh601198",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2026-09-14",
-      "price": 12.9,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 2.41,
-      "chasePct": 1.24,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "贴锚点",
-        "大盘向下",
-        "放量滞涨"
-      ],
-      "riskFlags": [
-        "放量滞涨"
-      ],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh600104",
       "name": "上汽集团",
       "buy": true,
@@ -5960,33 +5093,6 @@
       "score": 65,
       "atrPct": 2.49,
       "chasePct": 3.08,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600317",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "seg",
-      "date": "2021-01-12",
-      "price": 2.42,
-      "barsAgo": 2,
-      "barsSinceAnchor": 2,
-      "grade": "B",
-      "score": 65,
-      "atrPct": 2.21,
-      "chasePct": 7.44,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -7376,33 +6482,6 @@
       "confirmed": false
     },
     {
-      "code": "sh600723",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2021-09-15",
-      "price": 8.79,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "B",
-      "score": 60,
-      "atrPct": 3.33,
-      "chasePct": 1.59,
-      "indexBull": false,
-      "reasons": [
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sz000937",
       "name": "冀中能源",
       "buy": true,
@@ -7428,33 +6507,6 @@
       "riskFlags": [
         "放量滞涨"
       ],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600263",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2012-01-18",
-      "price": 14.35,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "B",
-      "score": 60,
-      "atrPct": 1.52,
-      "chasePct": 14.49,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
       "entryMode": "watch",
       "watch": true,
       "stable": false,
@@ -7563,33 +6615,6 @@
       "score": 60,
       "atrPct": 1.4,
       "chasePct": 8.33,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh601989",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2025-08-04",
-      "price": 4.6,
-      "barsAgo": 6,
-      "barsSinceAnchor": 6,
-      "grade": "B",
-      "score": 60,
-      "atrPct": 1.88,
-      "chasePct": 10.87,
       "indexBull": false,
       "reasons": [
         "低波动",
@@ -8912,36 +7937,6 @@
       "confirmed": false
     },
     {
-      "code": "sh600631",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2011-08-03",
-      "price": 15.25,
-      "barsAgo": 1,
-      "barsSinceAnchor": 1,
-      "grade": "C",
-      "score": 45,
-      "atrPct": 3.35,
-      "chasePct": 2.82,
-      "indexBull": false,
-      "reasons": [
-        "贴锚点",
-        "大盘向下",
-        "放量滞涨"
-      ],
-      "riskFlags": [
-        "放量滞涨"
-      ],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh601633",
       "name": "长城汽车",
       "buy": true,
@@ -8959,60 +7954,6 @@
       "chasePct": 13.76,
       "indexBull": false,
       "reasons": [
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600632",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "seg",
-      "date": "2004-03-30",
-      "price": 8.73,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 45,
-      "atrPct": 3.54,
-      "chasePct": 9.16,
-      "indexBull": false,
-      "reasons": [
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh603213",
-      "name": "镇洋发展",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2026-11-26",
-      "price": 12.49,
-      "barsAgo": 5,
-      "barsSinceAnchor": 5,
-      "grade": "C",
-      "score": 45,
-      "atrPct": 2.01,
-      "chasePct": 18.09,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "追高",
         "大盘向下"
       ],
       "riskFlags": [],
@@ -9579,37 +8520,6 @@
       "confirmed": false
     },
     {
-      "code": "sh603056",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2025-12-31",
-      "price": 13.53,
-      "barsAgo": 10,
-      "barsSinceAnchor": 10,
-      "grade": "C",
-      "score": 35,
-      "atrPct": 1.54,
-      "chasePct": 39.32,
-      "indexBull": false,
-      "reasons": [
-        "低波动",
-        "追高",
-        "大盘向下",
-        "放量滞涨"
-      ],
-      "riskFlags": [
-        "放量滞涨"
-      ],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "bj920087",
       "name": "秋乐种业",
       "buy": true,
@@ -9750,63 +8660,6 @@
       "confirmed": false
     },
     {
-      "code": "sh600625",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1",
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2001-04-13",
-      "price": 4.8,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 8.69,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600878",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2004-04-16",
-      "price": 2.64,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 6.44,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh603931",
       "name": "格林达",
       "buy": true,
@@ -9878,62 +8731,6 @@
       "score": 30,
       "atrPct": 7.69,
       "chasePct": 2.81,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sz000587",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "seg",
-      "date": "2023-02-02",
-      "price": 0.72,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 6.25,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sz000621",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2s"
-      ],
-      "level": "bi",
-      "date": "2004-04-16",
-      "price": 2.61,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 30,
-      "atrPct": 4.62,
-      "chasePct": 1.92,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -11096,34 +9893,6 @@
       "confirmed": false
     },
     {
-      "code": "bj920305",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "bi",
-      "date": "2026-07-29",
-      "price": 0.4,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 143.25,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "bj920403",
       "name": "康农种业",
       "buy": true,
@@ -11236,146 +10005,6 @@
       "confirmed": false
     },
     {
-      "code": "sh600070",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2025-04-10",
-      "price": 0.42,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 9.17,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600077",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2023-06-13",
-      "price": 0.41,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 9.15,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600083",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2025-01-16",
-      "price": 0.92,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 9.02,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600086",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2021-03-10",
-      "price": 0.16,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 10.63,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600090",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2022-06-30",
-      "price": 0.27,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 22.59,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh600103",
       "name": "青山纸业",
       "buy": true,
@@ -11391,90 +10020,6 @@
       "score": 25,
       "atrPct": 9.86,
       "chasePct": 1.92,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600112",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2024-07-19",
-      "price": 0.73,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.95,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600122",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2023-05-26",
-      "price": 0.38,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 8.68,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600139",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2023-02-27",
-      "price": 0.74,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.16,
-      "chasePct": 0.0,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -11531,258 +10076,6 @@
       "score": 25,
       "atrPct": 5.43,
       "chasePct": 2.96,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600200",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2025-12-29",
-      "price": 0.29,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 30.17,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600220",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2024-06-13",
-      "price": 0.37,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 8.65,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600247",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2021-02-24",
-      "price": 0.65,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.62,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600290",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2023-12-25",
-      "price": 0.37,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 8.65,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600311",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2023-03-02",
-      "price": 0.61,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.54,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600321",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2024-05-30",
-      "price": 0.5,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 12.1,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600355",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2026-04-03",
-      "price": 0.58,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 8.97,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600421",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2026-06-22",
-      "price": 0.24,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 110.42,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600466",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2023-05-09",
-      "price": 0.4,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 15.5,
-      "chasePct": 0.0,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -11880,146 +10173,6 @@
       "confirmed": false
     },
     {
-      "code": "sh600669",
-      "name": "",
-      "buy": true,
-      "types": [
-        "2"
-      ],
-      "level": "bi",
-      "date": "2004-03-18",
-      "price": 2.18,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 6.1,
-      "chasePct": 0.46,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600677",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "seg",
-      "date": "2020-04-29",
-      "price": 3.01,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 5.78,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600700",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2005-04-25",
-      "price": 0.64,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.11,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600788",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2004-12-31",
-      "price": 0.91,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.91,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600823",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2024-05-15",
-      "price": 0.43,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 8.49,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh600839",
       "name": "四川长虹",
       "buy": true,
@@ -12035,90 +10188,6 @@
       "score": 25,
       "atrPct": 10.66,
       "chasePct": 0.91,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600899",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2005-01-19",
-      "price": 1.12,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 6.24,
-      "chasePct": 0.89,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh600978",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2021-02-22",
-      "price": 0.52,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 6.35,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh601258",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1"
-      ],
-      "level": "bi",
-      "date": "2023-05-24",
-      "price": 0.4,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 12.0,
-      "chasePct": 0.0,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -12299,34 +10368,6 @@
       "confirmed": false
     },
     {
-      "code": "sh603388",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2025-11-10",
-      "price": 0.58,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 8.53,
-      "chasePct": 0.0,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
       "code": "sh603496",
       "name": "恒为科技",
       "buy": true,
@@ -12342,34 +10383,6 @@
       "score": 25,
       "atrPct": 8.09,
       "chasePct": 1.46,
-      "indexBull": false,
-      "reasons": [
-        "高波动",
-        "贴锚点",
-        "大盘向下"
-      ],
-      "riskFlags": [],
-      "entryMode": "watch",
-      "watch": true,
-      "stable": false,
-      "confirmed": false
-    },
-    {
-      "code": "sh603555",
-      "name": "",
-      "buy": true,
-      "types": [
-        "1p"
-      ],
-      "level": "seg",
-      "date": "2024-03-07",
-      "price": 0.67,
-      "barsAgo": 0,
-      "barsSinceAnchor": 0,
-      "grade": "C",
-      "score": 25,
-      "atrPct": 7.24,
-      "chasePct": 0.0,
       "indexBull": false,
       "reasons": [
         "高波动",
@@ -12409,6 +10422,2320 @@
       "watch": true,
       "stable": false,
       "confirmed": false
+    },
+    {
+      "code": "sh603881",
+      "name": "数据港",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 18.51,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.48,
+      "chasePct": 1.35,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh603887",
+      "name": "城地香江",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 7.48,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.87,
+      "chasePct": 1.34,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh603960",
+      "name": "克来机电",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 15.47,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 10.28,
+      "chasePct": 3.23,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh605117",
+      "name": "德业股份",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 62.8,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.72,
+      "chasePct": 2.95,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688047",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 83.89,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.38,
+      "chasePct": 1.62,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688081",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 19.6,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 12.35,
+      "chasePct": 2.6,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688183",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 70.4,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 10.03,
+      "chasePct": 2.98,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688199",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 18.85,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.99,
+      "chasePct": 2.71,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688225",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 13.56,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.95,
+      "chasePct": 2.88,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688246",
+      "name": "",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 9.24,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.82,
+      "chasePct": 2.92,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688336",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 29.86,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.13,
+      "chasePct": 1.07,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688428",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 22.9,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.11,
+      "chasePct": 0.35,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688513",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 38.15,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 4.43,
+      "chasePct": 1.31,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688523",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 27.38,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 8.13,
+      "chasePct": 2.81,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688568",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 26.89,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.55,
+      "chasePct": 2.94,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688583",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 57.05,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.61,
+      "chasePct": 2.89,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688709",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 19.51,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.0,
+      "chasePct": 2.87,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sh688828",
+      "name": "",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 59.9,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 10.54,
+      "chasePct": 1.54,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000536",
+      "name": "华映科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 3.12,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.89,
+      "chasePct": 0.32,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000656",
+      "name": "金科股份",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 0.7,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 10.21,
+      "chasePct": 0.0,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000711",
+      "name": "京蓝科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 4.0,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 10.0,
+      "chasePct": 2.25,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000813",
+      "name": "德展健康",
+      "buy": true,
+      "types": [
+        "1p"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 2.28,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 4.19,
+      "chasePct": 0.44,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000926",
+      "name": "福星股份",
+      "buy": true,
+      "types": [
+        "1"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 1.12,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.96,
+      "chasePct": 0.0,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000938",
+      "name": "紫光股份",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 24.24,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.62,
+      "chasePct": 2.52,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz000977",
+      "name": "浪潮信息",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 46.03,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.41,
+      "chasePct": 1.72,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz001360",
+      "name": "南矿集团",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 16.4,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.48,
+      "chasePct": 4.7,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002036",
+      "name": "联创电子",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 4.41,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.67,
+      "chasePct": 2.27,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002065",
+      "name": "东华软件",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 6.1,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.37,
+      "chasePct": 1.48,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002069",
+      "name": "獐子岛",
+      "buy": true,
+      "types": [
+        "2s"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 3.81,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 8.54,
+      "chasePct": 4.99,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002080",
+      "name": "中材科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 31.89,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.65,
+      "chasePct": 2.82,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002093",
+      "name": "国脉科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 6.9,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.64,
+      "chasePct": 2.32,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002141",
+      "name": "贤丰控股",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 4.2,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.8,
+      "chasePct": 1.43,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002144",
+      "name": "宏达高科",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 8.84,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.5,
+      "chasePct": 1.81,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002165",
+      "name": "红宝丽",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 5.75,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 8.81,
+      "chasePct": 1.04,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002173",
+      "name": "创新医疗",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 14.59,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.6,
+      "chasePct": 2.26,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002185",
+      "name": "华天科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 13.43,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.55,
+      "chasePct": 2.31,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002190",
+      "name": "成飞集成",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 19.24,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.65,
+      "chasePct": 0.88,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002194",
+      "name": "武汉凡谷",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 8.51,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.89,
+      "chasePct": 2.23,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002229",
+      "name": "鸿博股份",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 8.0,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.58,
+      "chasePct": 1.25,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002261",
+      "name": "拓维信息",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 25.85,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 9.98,
+      "chasePct": 0.62,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002286",
+      "name": "保龄宝",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "seg",
+      "date": "2026-12-15",
+      "price": 8.09,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 6.95,
+      "chasePct": 0.0,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002331",
+      "name": "皖通科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 6.32,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 8.79,
+      "chasePct": 1.42,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002369",
+      "name": "卓翼科技",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 4.74,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 5.42,
+      "chasePct": 1.9,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    },
+    {
+      "code": "sz002396",
+      "name": "星网锐捷",
+      "buy": true,
+      "types": [
+        "2"
+      ],
+      "level": "bi",
+      "date": "2026-12-15",
+      "price": 23.15,
+      "barsAgo": 0,
+      "barsSinceAnchor": 0,
+      "grade": "C",
+      "score": 25,
+      "atrPct": 7.15,
+      "chasePct": 2.59,
+      "indexBull": false,
+      "reasons": [
+        "高波动",
+        "贴锚点",
+        "大盘向下"
+      ],
+      "riskFlags": [],
+      "entryMode": "watch",
+      "watch": true,
+      "stable": false,
+      "confirmed": false
+    }
+  ],
+  "box": [
+    {
+      "code": "sh600518",
+      "name": "康美药业",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-11-23",
+      "price": 1.23,
+      "barsAgo": 37,
+      "barsSinceAnchor": 37,
+      "boxLow": 1.23,
+      "boxHigh": 1.49,
+      "boxPos": 0.0,
+      "boxWidth": 21.14,
+      "bis": 5,
+      "beginDate": "2026-04-02"
+    },
+    {
+      "code": "sz301355",
+      "name": "南王科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 9.56,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 9.56,
+      "boxHigh": 9.87,
+      "boxPos": 0.0,
+      "boxWidth": 3.24,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300698",
+      "name": "万马科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-09",
+      "price": 18.66,
+      "barsAgo": 4,
+      "barsSinceAnchor": 4,
+      "boxLow": 18.64,
+      "boxHigh": 21.58,
+      "boxPos": 0.0068,
+      "boxWidth": 15.77,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300067",
+      "name": "安诺其",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 4.49,
+      "barsAgo": 11,
+      "barsSinceAnchor": 11,
+      "boxLow": 4.48,
+      "boxHigh": 5.06,
+      "boxPos": 0.0172,
+      "boxWidth": 12.95,
+      "bis": 4,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz300006",
+      "name": "莱美药业",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 7.07,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 6.99,
+      "boxHigh": 10.15,
+      "boxPos": 0.0253,
+      "boxWidth": 45.21,
+      "bis": 3,
+      "beginDate": "2026-11-13"
+    },
+    {
+      "code": "sh600539",
+      "name": "狮头股份",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 11.05,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 10.99,
+      "boxHigh": 12.86,
+      "boxPos": 0.0321,
+      "boxWidth": 17.02,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "bj920196",
+      "name": "南方乳业",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 16.17,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 16.1,
+      "boxHigh": 18.25,
+      "boxPos": 0.0326,
+      "boxWidth": 13.35,
+      "bis": 3,
+      "beginDate": "2026-10-23"
+    },
+    {
+      "code": "sh603267",
+      "name": "鸿远电子",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 34.64,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 34.49,
+      "boxHigh": 38.92,
+      "boxPos": 0.0339,
+      "boxWidth": 12.84,
+      "bis": 4,
+      "beginDate": "2026-11-03"
+    },
+    {
+      "code": "sz300371",
+      "name": "汇中股份",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-10",
+      "price": 8.42,
+      "barsAgo": 3,
+      "barsSinceAnchor": 3,
+      "boxLow": 8.41,
+      "boxHigh": 8.68,
+      "boxPos": 0.037,
+      "boxWidth": 3.21,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz301217",
+      "name": "铜冠铜箔",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 62.49,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 61.88,
+      "boxHigh": 76.0,
+      "boxPos": 0.0432,
+      "boxWidth": 22.82,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh600760",
+      "name": "中航沈飞",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 42.27,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 41.94,
+      "boxHigh": 49.55,
+      "boxPos": 0.0434,
+      "boxWidth": 18.14,
+      "bis": 3,
+      "beginDate": "2026-09-09"
+    },
+    {
+      "code": "sz300184",
+      "name": "力源信息",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 9.53,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 9.49,
+      "boxHigh": 10.35,
+      "boxPos": 0.0465,
+      "boxWidth": 9.06,
+      "bis": 4,
+      "beginDate": "2026-10-19"
+    },
+    {
+      "code": "sz300575",
+      "name": "中旗股份",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 5.07,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 5.06,
+      "boxHigh": 5.27,
+      "boxPos": 0.0476,
+      "boxWidth": 4.15,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sh688137",
+      "name": "",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 97.36,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "boxLow": 95.0,
+      "boxHigh": 133.31,
+      "boxPos": 0.0616,
+      "boxWidth": 40.33,
+      "bis": 4,
+      "beginDate": "2026-09-04"
+    },
+    {
+      "code": "sz301010",
+      "name": "晶雪节能",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-11-23",
+      "price": 18.88,
+      "barsAgo": 16,
+      "barsSinceAnchor": 16,
+      "boxLow": 18.08,
+      "boxHigh": 28.14,
+      "boxPos": 0.0795,
+      "boxWidth": 55.64,
+      "bis": 3,
+      "beginDate": "2026-10-14"
+    },
+    {
+      "code": "sz301348",
+      "name": "蓝箭电子",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 20.07,
+      "barsAgo": 11,
+      "barsSinceAnchor": 11,
+      "boxLow": 19.8,
+      "boxHigh": 23.0,
+      "boxPos": 0.0844,
+      "boxWidth": 16.16,
+      "bis": 4,
+      "beginDate": "2026-09-11"
+    },
+    {
+      "code": "sz000636",
+      "name": "风华高科",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 29.92,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "boxLow": 29.42,
+      "boxHigh": 35.18,
+      "boxPos": 0.0868,
+      "boxWidth": 19.58,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300136",
+      "name": "信维通信",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 40.38,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 39.2,
+      "boxHigh": 51.98,
+      "boxPos": 0.0923,
+      "boxWidth": 32.6,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300499",
+      "name": "高澜股份",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 22.07,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 21.68,
+      "boxHigh": 25.71,
+      "boxPos": 0.0968,
+      "boxWidth": 18.59,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh688020",
+      "name": "",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 66.8,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 65.11,
+      "boxHigh": 81.98,
+      "boxPos": 0.1002,
+      "boxWidth": 25.91,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh600667",
+      "name": "太极实业",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 12.04,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 11.82,
+      "boxHigh": 13.96,
+      "boxPos": 0.1028,
+      "boxWidth": 18.1,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh603839",
+      "name": "安正时尚",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 5.47,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 5.45,
+      "boxHigh": 5.64,
+      "boxPos": 0.1053,
+      "boxWidth": 3.49,
+      "bis": 3,
+      "beginDate": "2026-10-30"
+    },
+    {
+      "code": "sz301116",
+      "name": "益客食品",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 7.61,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 7.56,
+      "boxHigh": 7.99,
+      "boxPos": 0.1163,
+      "boxWidth": 5.69,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz301248",
+      "name": "杰创智能",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 41.5,
+      "barsAgo": 13,
+      "barsSinceAnchor": 13,
+      "boxLow": 40.25,
+      "boxHigh": 50.88,
+      "boxPos": 0.1176,
+      "boxWidth": 26.41,
+      "bis": 5,
+      "beginDate": "2026-09-24"
+    },
+    {
+      "code": "sz301128",
+      "name": "强瑞技术",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-11-30",
+      "price": 61.65,
+      "barsAgo": 11,
+      "barsSinceAnchor": 11,
+      "boxLow": 60.12,
+      "boxHigh": 73.0,
+      "boxPos": 0.1188,
+      "boxWidth": 21.42,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz301132",
+      "name": "满坤科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 50.13,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 47.81,
+      "boxHigh": 66.89,
+      "boxPos": 0.1216,
+      "boxWidth": 39.91,
+      "bis": 3,
+      "beginDate": "2026-09-23"
+    },
+    {
+      "code": "sz300713",
+      "name": "英可瑞",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 10.85,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 10.79,
+      "boxHigh": 11.28,
+      "boxPos": 0.1224,
+      "boxWidth": 4.54,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sh600594",
+      "name": "益佰制药",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 2.86,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 2.85,
+      "boxHigh": 2.93,
+      "boxPos": 0.125,
+      "boxWidth": 2.81,
+      "bis": 3,
+      "beginDate": "2026-06-29"
+    },
+    {
+      "code": "bj920296",
+      "name": "文峰光电",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 21.29,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 20.65,
+      "boxHigh": 25.66,
+      "boxPos": 0.1277,
+      "boxWidth": 24.26,
+      "bis": 3,
+      "beginDate": "2026-10-23"
+    },
+    {
+      "code": "sz300730",
+      "name": "科创信息",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-04",
+      "price": 9.15,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 9.0,
+      "boxHigh": 10.1,
+      "boxPos": 0.1364,
+      "boxWidth": 12.22,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz000735",
+      "name": "罗牛山",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 4.81,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 4.78,
+      "boxHigh": 5.0,
+      "boxPos": 0.1364,
+      "boxWidth": 4.6,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz003031",
+      "name": "中瓷电子",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 79.49,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 77.58,
+      "boxHigh": 89.8,
+      "boxPos": 0.1563,
+      "boxWidth": 15.75,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz001228",
+      "name": "永泰运",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-03",
+      "price": 31.32,
+      "barsAgo": 13,
+      "barsSinceAnchor": 13,
+      "boxLow": 30.5,
+      "boxHigh": 35.45,
+      "boxPos": 0.1657,
+      "boxWidth": 16.23,
+      "bis": 4,
+      "beginDate": "2026-10-08"
+    },
+    {
+      "code": "sz002092",
+      "name": "中泰化学",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 3.68,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 3.67,
+      "boxHigh": 3.73,
+      "boxPos": 0.1667,
+      "boxWidth": 1.63,
+      "bis": 3,
+      "beginDate": "2026-06-29"
+    },
+    {
+      "code": "sh688383",
+      "name": "",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 71.83,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 69.58,
+      "boxHigh": 82.83,
+      "boxPos": 0.1698,
+      "boxWidth": 19.04,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300522",
+      "name": "世名科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-03",
+      "price": 10.91,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 10.6,
+      "boxHigh": 12.37,
+      "boxPos": 0.1751,
+      "boxWidth": 16.7,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sh603256",
+      "name": "宏和科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 71.49,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 67.92,
+      "boxHigh": 87.16,
+      "boxPos": 0.1856,
+      "boxWidth": 28.33,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh688800",
+      "name": "",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-02",
+      "price": 32.51,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 31.13,
+      "boxHigh": 38.27,
+      "boxPos": 0.1933,
+      "boxWidth": 22.94,
+      "bis": 3,
+      "beginDate": "2026-11-03"
+    },
+    {
+      "code": "sh603002",
+      "name": "宏昌电子",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 12.35,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 11.91,
+      "boxHigh": 14.16,
+      "boxPos": 0.1956,
+      "boxWidth": 18.89,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "bj920792",
+      "name": "东和新材",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 7.36,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 7.17,
+      "boxHigh": 8.14,
+      "boxPos": 0.1959,
+      "boxWidth": 13.53,
+      "bis": 3,
+      "beginDate": "2026-08-05"
+    },
+    {
+      "code": "sh600706",
+      "name": "曲江文旅",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 6.75,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 6.62,
+      "boxHigh": 7.27,
+      "boxPos": 0.2,
+      "boxWidth": 9.82,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz001389",
+      "name": "广合科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 84.55,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 80.01,
+      "boxHigh": 102.66,
+      "boxPos": 0.2004,
+      "boxWidth": 28.31,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh601857",
+      "name": "中国石油",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 12.09,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 11.75,
+      "boxHigh": 13.39,
+      "boxPos": 0.2073,
+      "boxWidth": 13.96,
+      "bis": 3,
+      "beginDate": "2026-11-02"
+    },
+    {
+      "code": "sz301093",
+      "name": "华兰股份",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 44.6,
+      "barsAgo": 2,
+      "barsSinceAnchor": 2,
+      "boxLow": 42.88,
+      "boxHigh": 50.94,
+      "boxPos": 0.2134,
+      "boxWidth": 18.8,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300593",
+      "name": "新雷能",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 20.03,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 19.03,
+      "boxHigh": 23.66,
+      "boxPos": 0.216,
+      "boxWidth": 24.33,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh688635",
+      "name": "",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 166.34,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 159.81,
+      "boxHigh": 189.9,
+      "boxPos": 0.217,
+      "boxWidth": 18.83,
+      "bis": 4,
+      "beginDate": "2026-11-03"
+    },
+    {
+      "code": "sz002310",
+      "name": "东方新能",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-07",
+      "price": 2.17,
+      "barsAgo": 23,
+      "barsSinceAnchor": 23,
+      "boxLow": 1.99,
+      "boxHigh": 2.78,
+      "boxPos": 0.2278,
+      "boxWidth": 39.7,
+      "bis": 6,
+      "beginDate": "2026-07-14"
+    },
+    {
+      "code": "sz300395",
+      "name": "菲利华",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-04",
+      "price": 64.42,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 62.08,
+      "boxHigh": 72.25,
+      "boxPos": 0.2301,
+      "boxWidth": 16.38,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz301071",
+      "name": "力量钻石",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-03",
+      "price": 48.38,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 46.33,
+      "boxHigh": 55.18,
+      "boxPos": 0.2316,
+      "boxWidth": 19.1,
+      "bis": 3,
+      "beginDate": "2026-10-23"
+    },
+    {
+      "code": "bj920130",
+      "name": "立方控股",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-03",
+      "price": 13.66,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 12.95,
+      "boxHigh": 15.99,
+      "boxPos": 0.2336,
+      "boxWidth": 23.47,
+      "bis": 3,
+      "beginDate": "2026-10-30"
+    },
+    {
+      "code": "sh688625",
+      "name": "",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-03",
+      "price": 33.31,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 32.0,
+      "boxHigh": 37.55,
+      "boxPos": 0.236,
+      "boxWidth": 17.34,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sh603668",
+      "name": "天马科技",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-09",
+      "price": 4.76,
+      "barsAgo": 4,
+      "barsSinceAnchor": 4,
+      "boxLow": 4.56,
+      "boxHigh": 5.4,
+      "boxPos": 0.2381,
+      "boxWidth": 18.42,
+      "bis": 3,
+      "beginDate": "2026-11-11"
+    },
+    {
+      "code": "sz002387",
+      "name": "维信诺",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-11",
+      "price": 6.18,
+      "barsAgo": 8,
+      "barsSinceAnchor": 8,
+      "boxLow": 5.89,
+      "boxHigh": 7.1,
+      "boxPos": 0.2397,
+      "boxWidth": 20.54,
+      "bis": 4,
+      "beginDate": "2026-07-21"
+    },
+    {
+      "code": "sz300227",
+      "name": "光韵达",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-04",
+      "price": 7.18,
+      "barsAgo": 7,
+      "barsSinceAnchor": 7,
+      "boxLow": 6.91,
+      "boxHigh": 8.03,
+      "boxPos": 0.2411,
+      "boxWidth": 16.21,
+      "bis": 3,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz000796",
+      "name": "凯撒旅业",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-14",
+      "price": 3.16,
+      "barsAgo": 1,
+      "barsSinceAnchor": 1,
+      "boxLow": 3.09,
+      "boxHigh": 3.38,
+      "boxPos": 0.2414,
+      "boxWidth": 9.39,
+      "bis": 3,
+      "beginDate": "2026-10-23"
+    },
+    {
+      "code": "sz002655",
+      "name": "共达电声",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-15",
+      "price": 24.88,
+      "barsAgo": 10,
+      "barsSinceAnchor": 10,
+      "boxLow": 23.23,
+      "boxHigh": 30.05,
+      "boxPos": 0.2419,
+      "boxWidth": 29.36,
+      "bis": 4,
+      "beginDate": "2026-11-04"
+    },
+    {
+      "code": "sz300997",
+      "name": "欢乐家",
+      "buy": true,
+      "types": [
+        "箱体下沿"
+      ],
+      "level": "box",
+      "date": "2026-12-09",
+      "price": 14.78,
+      "barsAgo": 9,
+      "barsSinceAnchor": 9,
+      "boxLow": 14.28,
+      "boxHigh": 16.28,
+      "boxPos": 0.25,
+      "boxWidth": 14.01,
+      "bis": 4,
+      "beginDate": "2026-10-23"
     }
   ]
 }
