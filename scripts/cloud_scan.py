@@ -269,6 +269,135 @@ def _latest_watch(
 
 
 # ---------------------------------------------------------------------------
+# 箱体（笔中枢）下沿选股 — 与 APP 端 android_bridge.box_scan 完全同源。
+# 箱体定义 = 连续 3 笔的重叠区间 [max(笔低点), min(笔高点)]，之后每一笔只要仍与
+# 该区间重叠就视为延伸；区间由前 3 笔决定，成型后不再变化。取第 3 笔已确认的箱体；
+# 当前收盘在箱体内且相对位置 <= BOX_NEAR_RATIO 才命中（"贴近下沿"）。
+# ---------------------------------------------------------------------------
+BOX_MIN_BIS = 3
+BOX_NEAR_RATIO = 0.25
+
+
+def _bi_boxes(bis: Any) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    n = len(bis)
+    i = 0
+    while i + 2 < n:
+        lows = [float(bis[i + k]._low()) for k in range(3)]
+        highs = [float(bis[i + k]._high()) for k in range(3)]
+        low = max(lows)
+        high = min(highs)
+        if low >= high:
+            i += 1
+            continue
+        end = i + 2
+        j = i + 3
+        while j < n and float(bis[j]._low()) <= high and float(bis[j]._high()) >= low:
+            end = j
+            j += 1
+        third = bis[i + 2]
+        out.append({
+            "biStart": i,
+            "biEnd": end,
+            "b": int(bis[i].get_begin_klu().idx),
+            "third": int(third.get_end_klu().idx),
+            "e": int(bis[end].get_end_klu().idx),
+            "low": round(low, 4),
+            "high": round(high, 4),
+            "bis": j - i,
+            "sure": bool(third.is_sure),
+        })
+        i = j if j > i else i + 1
+    return out
+
+
+def _box_life(bars: list[dict[str, Any]], box: dict[str, Any]) -> tuple[int, int]:
+    low, high = box["low"], box["high"]
+    start = min(box["third"] + 1, len(bars))
+    for i in range(start, len(bars)):
+        c = float(bars[i]["close"])
+        if c < low or c > high:
+            return start, i
+    return start, len(bars)
+
+
+def _box_payload(
+    code: str,
+    name: str,
+    bars: list[dict[str, Any]],
+    boxes: list[dict[str, Any]],
+    near_ratio: float,
+) -> dict[str, Any]:
+    close = float(bars[-1]["close"])
+    last = len(bars) - 1
+    for box in reversed(boxes):
+        start, life = _box_life(bars, box)
+        if life != len(bars) or start > last:
+            continue
+        low, high = box["low"], box["high"]
+        span = high - low
+        if span <= 0:
+            continue
+        pos = (close - low) / span
+        return {
+            "code": code,
+            "name": name,
+            "inBox": True,
+            "nearLower": pos <= near_ratio,
+            "pos": round(pos, 4),
+            "low": low,
+            "high": high,
+            "close": _as_float(close),
+            "width": round(span / low * 100.0, 2),
+            "bis": box["bis"],
+            "beginDate": bars[box["b"]]["date"],
+            "endDate": bars[box["e"]]["date"],
+            "barsInBox": last - box["third"],
+            "nearRatio": near_ratio,
+        }
+    return {
+        "code": code,
+        "name": name,
+        "inBox": False,
+        "nearLower": False,
+        "nearRatio": near_ratio,
+    }
+
+
+def _box_hit(kl: Any, code: str, name: str, payload: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """箱体下沿命中项（与 APP 端 boxScan 命中结构对齐，可直接被云端 list 消费）。"""
+    try:
+        boxes = [
+            b for b in _bi_boxes(kl.bi_list)
+            if b["sure"] and b["bis"] >= BOX_MIN_BIS
+        ]
+    except Exception:  # noqa: BLE001
+        return None
+    if not boxes:
+        return None
+    bx = _box_payload(code, name, payload, boxes, BOX_NEAR_RATIO)
+    if not (bx.get("inBox") and bx.get("nearLower")):
+        return None
+    return {
+        "code": code,
+        "name": name or "",
+        "buy": True,
+        "types": ["箱体下沿"],
+        "level": "box",
+        "date": bx["endDate"],
+        "price": bx["close"],
+        "barsAgo": bx["barsInBox"],
+        "barsSinceAnchor": bx["barsInBox"],
+        "boxLow": bx["low"],
+        "boxHigh": bx["high"],
+        "boxPos": bx["pos"],
+        "boxWidth": bx["width"],
+        "bis": bx["bis"],
+        "beginDate": bx["beginDate"],
+    }
+
+
+# ---------------------------------------------------------------------------
 # Per-symbol analysis — same CChan setup as screen_cn_chan.analyze_bars.
 # ---------------------------------------------------------------------------
 def analyze_code(
@@ -350,9 +479,10 @@ def analyze_code(
 
     pick = build_item(latest, False)
     watch = build_item(watch_sig, True)
-    if pick is None and watch is None:
+    box_hit = _box_hit(kl, code, name, payload)
+    if pick is None and watch is None and box_hit is None:
         return None
-    return {"pick": pick, "watch": watch}
+    return {"pick": pick, "watch": watch, "box": box_hit}
 
 
 def index_bull_from_zip(zip_path: Path) -> bool | None:
@@ -393,6 +523,7 @@ def _worker_init(
 def _worker(codes: list[str]) -> dict[str, list[dict[str, Any]]]:
     picks: list[dict[str, Any]] = []
     watch: list[dict[str, Any]] = []
+    box: list[dict[str, Any]] = []
     code_set = set(codes)
     for code, bars in iter_symbol_bars(Path(_W_ZIP), 0, code_set):
         try:
@@ -404,9 +535,11 @@ def _worker(codes: list[str]) -> dict[str, list[dict[str, Any]]]:
                     picks.append(result["pick"])
                 if result.get("watch") is not None:
                     watch.append(result["watch"])
+                if result.get("box") is not None:
+                    box.append(result["box"])
         except Exception as exc:  # noqa: BLE001
             logger.debug("scan failed on %s: %s", code, exc)
-    return {"picks": picks, "watch": watch}
+    return {"picks": picks, "watch": watch, "box": box}
 
 
 def collect_codes(zip_path: Path, names: dict[str, str]) -> list[str]:
@@ -453,6 +586,7 @@ def run(
     }
     picks: list[dict[str, Any]] = []
     watch: list[dict[str, Any]] = []
+    box: list[dict[str, Any]] = []
     effective_workers = max(1, min(workers, len(chunks)))
     with mp.Pool(
         effective_workers,
@@ -462,18 +596,22 @@ def run(
         for part in pool.map(_worker, chunks):
             picks.extend(part.get("picks", []))
             watch.extend(part.get("watch", []))
+            box.extend(part.get("box", []))
 
     order = lambda p: (-p["score"], p["barsAgo"], p["code"])  # noqa: E731
     picks.sort(key=order)
     watch.sort(key=order)
     watch = watch[:300]
+    # 箱体下沿：越靠近下沿（pos 越小）越靠前；同位置按箱体已震荡时长倒序。
+    box.sort(key=lambda b: (float(b.get("boxPos", 9.0)), -int(b.get("barsAgo", 0)), b["code"]))
     stats["hits"] = len(picks)
     stats["watch"] = len(watch)
+    stats["box"] = len(box)
     stats["gradeA"] = sum(1 for p in picks if p["grade"] == "A")
     stats["gradeB"] = sum(1 for p in picks if p["grade"] == "B")
     stats["gradeC"] = sum(1 for p in picks if p["grade"] == "C")
     stats["riskFlags"] = sum(1 for p in picks if p.get("riskFlags"))
-    return picks, watch, stats
+    return picks, watch, box, stats
 
 
 def main() -> None:
@@ -500,7 +638,7 @@ def main() -> None:
     workers = args.workers if args.workers > 0 else (os.cpu_count() or 2)
     zip_path = args.zip if args.zip and args.zip.exists() else download(args.url, Path("/tmp/hsjday_scan.zip"))
     names = load_names(args.symbols_dir)
-    picks, watch, stats = run(
+    picks, watch, box, stats = run(
         zip_path,
         names,
         partitions=max(1, args.partitions),
@@ -513,6 +651,7 @@ def main() -> None:
         "indexBull": stats.get("indexBull"),
         "count": len(picks),
         "watchCount": len(watch),
+        "boxCount": len(box),
         "filters": {
             "recent_bars": args.recent_bars,
             "partitions": args.partitions,
@@ -521,6 +660,7 @@ def main() -> None:
         "stats": stats,
         "picks": picks,
         "watch": watch,
+        "box": box,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(output, ensure_ascii=False, indent=2) + "\n"
@@ -535,7 +675,7 @@ def main() -> None:
         archive.parent.mkdir(parents=True, exist_ok=True)
         archive.write_text(payload, encoding="utf-8")
         logging.info("archived %s", archive)
-    print(json.dumps({"count": len(picks), "watch": len(watch), **stats}, ensure_ascii=False))
+    print(json.dumps({"count": len(picks), "watch": len(watch), "box": len(box), **stats}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
