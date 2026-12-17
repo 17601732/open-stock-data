@@ -1,0 +1,73 @@
+name: Update MACD Wave (day/week/month)
+
+on:
+  schedule:
+    # 北京时间 20:30(UTC 12:30), 晚于 update-radar 主更新(19:00/22:00), 保证指数日线已入库
+    - cron: "30 12 * * 1-5"
+    # 次日早场补缺: 北京时间 07:30(UTC 23:30), 幂等
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  update-macd-wave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: update-macd-wave
+      cancel-in-progress: false
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 脚本零第三方依赖(纯标准库+新浪指数日线), 直接运行
+      - name: Generate macd_wave.json
+        run: python scripts/publish_macd_wave.py
+
+      - name: Verify freshness
+        run: |
+          test -s data/radar/macd_wave.json
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone, timedelta
+          d = json.load(open('data/radar/macd_wave.json', encoding='utf-8'))
+          idx = d.get('indices', {})
+          assert len(idx) >= 2, f"指数数量异常: {list(idx)}"
+          for k, v in idx.items():
+              n = len(v.get('dates', []))
+              assert n >= 1000, f"{k} 天数不足: {n}"
+              latest = v['dates'][-1]
+              assert v['state']['date'] == latest, f"{k} state.date 不同步"
+              print(f"{k}: {latest} bars={n} buy={len(v['buy'])} sell={len(v['sell'])} [{v['state']['signal']}]")
+          # 新鲜度: 最新交易日距 UTC 今天不超过 5 天(容忍周末/假期/调度延迟)
+          latest = idx['kc50']['dates'][-1]
+          gap = (datetime.now(timezone.utc).date() - datetime.strptime(latest, '%Y-%m-%d').date()).days
+          assert 0 <= gap <= 5, f"数据陈旧: latest={latest}, gap={gap}d"
+          print('freshness OK: gap', gap, 'days')
+          PY
+
+      - name: Commit macd_wave.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/radar/macd_wave.json
+          if git diff --cached --quiet; then
+            echo "macd_wave unchanged"
+          else
+            git commit -m "chore(radar): update macd wave $(date -u +%F)"
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then
+                echo "push succeeded"; break
+              fi
+              echo "push/rebase failed, retry $i"; sleep 5
+            done
+          fi
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "::error::MACD 波段数据生成/提交失败, APP 折线图可能停留在旧数据, 请检查新浪接口或 git 冲突。"
