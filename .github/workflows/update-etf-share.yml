@@ -1,0 +1,73 @@
+name: Update ETF Share vs Index
+
+on:
+  schedule:
+    # 北京时间 08:30(UTC 00:30): 非凸份额接口次日早更新上一交易日, 早间抓取最全
+    - cron: "30 0 * * 1-6"
+    # 晚间补一次(北京时间 20:30 / UTC 12:30), 幂等
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  update-etf-share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: update-etf-share
+      cancel-in-progress: false
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 脚本零第三方依赖(纯标准库), 直接运行
+      - name: Generate etf_share.json
+        run: python scripts/publish_etf_share.py
+
+      - name: Verify freshness
+        run: |
+          test -s data/radar/etf_share.json
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone, date
+          d = json.load(open('data/radar/etf_share.json', encoding='utf-8'))
+          groups = d.get('groups', {})
+          assert len(groups) >= 5, f"指数数量异常: {list(groups)}"
+          for k, v in groups.items():
+              n = len(v.get('dates', []))
+              assert n >= 1000, f"{k} 天数不足: {n}"
+              latest = v['dates'][-1]
+              assert v['total_shares'][-1] is not None, f"{k} 最新份额为空"
+              print(f"{k}: {latest} bars={n} shares={v['total_shares'][-1]}亿 etfs={v['etf_count'][-1]}")
+          # 新鲜度: 最新交易日距 UTC 今天不超过 8 天(容忍周末/假期/份额接口T+1更新延迟)
+          latest = groups['cyb']['dates'][-1]
+          gap = (datetime.now(timezone.utc).date() - date.fromisoformat(latest)).days
+          assert 0 <= gap <= 8, f"数据陈旧: latest={latest}, gap={gap}d"
+          print('freshness OK: gap', gap, 'days')
+          PY
+
+      - name: Commit etf_share.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/radar/etf_share.json
+          if git diff --cached --quiet; then
+            echo "etf_share unchanged"
+          else
+            git commit -m "chore(radar): update etf share $(date -u +%F)"
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then
+                echo "push succeeded"; break
+              fi
+              echo "push/rebase failed, retry $i"; sleep 5
+            done
+          fi
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "::error::ETF份额数据生成/提交失败, APP 份额图可能停留在旧数据, 请检查非凸接口或 git 冲突。"
