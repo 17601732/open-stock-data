@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-25T18:26:07Z",
-  "trade_date": "2026-12-25",
-  "count": 2,
+  "generated": "2026-12-28T22:04:13Z",
+  "trade_date": "2026-12-28",
+  "count": 4,
   "filters": {
     "max_age": 15,
     "seg_window": 60,
@@ -15,32 +15,62 @@
   },
   "stats": {
     "symbols": 5930,
-    "prefiltered": 1019,
-    "hits": 2,
+    "prefiltered": 990,
+    "hits": 4,
     "qfq_misses": 0,
     "errors": 0
   },
   "picks": [
     {
+      "code": "sz000883",
+      "name": "湖北能源",
+      "date": "2026-12-17",
+      "age": 7,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 4.39,
+      "close": 4.47,
+      "gain_pct": 1.82,
+      "ma": 4.416,
+      "qfq_checked": true
+    },
+    {
       "code": "sz000651",
       "name": "格力电器",
       "date": "2026-12-09",
-      "age": 12,
+      "age": 13,
       "level": "bi",
       "types": "2",
       "resonance": true,
       "sure": true,
       "buy_price": 38.68,
-      "close": 39.58,
-      "gain_pct": 2.33,
-      "ma": 39.315,
+      "close": 39.35,
+      "gain_pct": 1.73,
+      "ma": 39.331,
+      "qfq_checked": true
+    },
+    {
+      "code": "sh688036",
+      "name": "",
+      "date": "2026-12-07",
+      "age": 15,
+      "level": "bi",
+      "types": "2",
+      "resonance": true,
+      "sure": true,
+      "buy_price": 55.2,
+      "close": 58.0,
+      "gain_pct": 5.07,
+      "ma": 57.668,
       "qfq_checked": true
     },
     {
       "code": "sz300015",
       "name": "爱尔眼科",
       "date": "2026-12-07",
-      "age": 14,
+      "age": 15,
       "level": "bi",
       "types": "2",
       "resonance": true,
@@ -48,7 +78,7 @@
       "buy_price": 8.42,
       "close": 8.92,
       "gain_pct": 5.94,
-      "ma": 8.597,
+      "ma": 8.614,
       "qfq_checked": true
     }
   ]
